@@ -984,6 +984,13 @@ $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)b.
  const ap=()=>{const on=$("dsc").checked;let p=Math.round(+$("dsp").value||10);p=Math.max(1,Math.min(10,p));$("dsp").value=p;DSC.on=on?1:0;DSC.p=p;$("hdsc").style.display=on?"":"none";$("hdsc").textContent="🏷 "+p+"% OFF";$("dsw").classList.toggle("on",on);
   all();rCmp();if(window.__sg)window.__sg();const z=$("zbb");if(z)z.dispatchEvent(new Event("input",{bubbles:true}))};
  $("dsc").onchange=ap;$("dsp").onchange=ap;$("dsp").oninput=()=>{if($("dsc").checked)ap()};})();
+
+// discount control available on every rate tab + header toggle
+(function(){const mk=()=>{const l=document.createElement("label");l.className="dsw dsx";l.innerHTML='<input type="checkbox" class="dscx"><span>🏷 Package charge ma <input class="dspx" type="number" min="1" max="10" value="10"> % discount lagaaunus <small>(10% samma)</small></span>';return l};
+ ["tsg","tbf","t1","t4"].forEach(id=>{const t=$(id);if(!t)return;const h=t.querySelector(".hero"),l=mk();h?h.insertAdjacentElement("afterend",l):t.insertAdjacentElement("afterbegin",l)});
+ const sync=()=>{const on=$("dsc").checked,p=$("dsp").value;document.querySelectorAll(".dscx").forEach(c=>c.checked=on);document.querySelectorAll(".dspx").forEach(i=>i.value=p);document.querySelectorAll(".dsx").forEach(l=>l.classList.toggle("on",on));const h=$("hdsc");h.style.display="";h.textContent=on?"🏷 "+p+"% OFF":"🏷 Discount";h.style.opacity=on?1:.75};
+ document.addEventListener("change",e=>{const t=e.target;if(t.classList.contains("dscx")){$("dsc").checked=t.checked;$("dsc").dispatchEvent(new Event("change"))}else if(t.classList.contains("dspx")){$("dsp").value=t.value;$("dsp").dispatchEvent(new Event("change"))}});
+ $("dsc").addEventListener("change",sync);$("dsp").addEventListener("change",sync);const h=$("hdsc");h.style.cursor="pointer";h.onclick=()=>{$("dsc").checked=!$("dsc").checked;$("dsc").dispatchEvent(new Event("change"))};sync();})();
 </script>
 </body>
 </html>
