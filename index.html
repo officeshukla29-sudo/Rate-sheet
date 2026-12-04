@@ -319,6 +319,7 @@ const PL={"Internet Only":["#2563eb","#dbeafe"],"Combo 1TV":["#9333ea","#f3e8fe"
 const P=Object.keys(PL);const AD={t:"",q:0};let Q;
 const A=[["5G",65,[1100,3200,6270,11200]],["5G",80,[1200,3500,6840,12240]],["5G",100,[1400,4100,7980,14280]],["5G",150,[1500,4400,8550,15300]],["5G",200,[1650,4800,9405,16830]],["6G",200,[1650,4800,9405,16830]],["6G",400,[1800,5250,10260,18360]],["6G",500,[1900,5500,10830,19400]],["6G",600,[2100,6100,11970,22600]]];
 const B=[["5G",65,[1350,3900,7470,13600]],["5G",80,[1450,4200,8040,14640]],["5G",100,[1650,4800,9180,16680]],["5G",150,[1750,5100,9750,17700]],["5G",200,[1900,5500,10605,19230]],["6G",200,[1900,5500,10605,19230]],["6G",400,[2050,5950,11460,20760]],["6G",500,[2150,6200,12030,21800]],["6G",600,[2350,6800,13170,25000]]];
+const n65=o=>{const k=new Set(o.pk.filter(r=>+r[2]===65).map(r=>r[0]+"|"+r[1]));o.pk=o.pk.filter(r=>!(+r[2]===50&&k.has(r[0]+"|"+r[1])));o.pk.forEach(r=>{if(+r[2]===50)r[2]=65});return o};
 let DEF={
 pk:[...A.map(r=>["Internet Only",...r]),...B.map(r=>["Combo 1TV",...r]),
 ["Combo 2TV","6G",400,[2300,6650,12660,23160]],["Combo 2TV","6G",500,[2400,6900,13230,24200]],["Combo 2TV","6G",600,[2600,7500,14370,27400]],
@@ -421,7 +422,7 @@ $("lk").onclick=e=>{const id=e.target.id;
  if(id==="lb"){lock=!lock;rRates();rLk()}
  else if(id==="rs2")reset();
  else if(id==="ex"){const t=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert("Rates copied"),()=>prompt("Copy rates:",t))}
- else if(id==="im"){const t=prompt("Paste rates JSON");if(!t)return;try{const o=JSON.parse(t);if(!o.pk||!o.dev||!o.stb)throw 0;S=o;save();all()}catch(x){alert("Invalid rates JSON")}}};
+ else if(id==="im"){const t=prompt("Paste rates JSON");if(!t)return;try{const o=JSON.parse(t);if(!o.pk||!o.dev||!o.stb)throw 0;n65(o);S=o;save();all()}catch(x){alert("Invalid rates JSON")}}};
 const dl=(b,n)=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click()};
 $("at").onchange=$("aq").onchange=()=>{AD.t=$("at").value;AD.q=AD.t?+$("aq").value:0;rCalc()};
 // compare
@@ -460,7 +461,7 @@ function mkImg(cb){const ix=$("qm").checked?[1,2,3,0]:[1,2,3],W=720,H=272+(ix.le
 $("img").onclick=()=>{if(!Q||!Q.ok)return;logQ();mkImg(b=>{const fl=new File([b],"quote.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl]}).catch(()=>{});else dl(b,"quote.png")})};
 all();rCmp();rLog();show(0);
 // shared rates + PWA
-fetch("rates.json",{cache:"no-store"}).then(r=>r.ok?r.json():0).then(o=>{if(!o||!o.pk)return;DEF=o;let sv=0;try{sv=localStorage.getItem("nsrc")}catch(e){}if(!sv)S=JSON.parse(JSON.stringify(DEF));all();rCmp()}).catch(()=>{});
+fetch("rates.json",{cache:"no-store"}).then(r=>r.ok?r.json():0).then(o=>{if(!o||!o.pk)return;n65(o);DEF=o;let sv=0;try{sv=localStorage.getItem("nsrc")}catch(e){}if(!sv)S=JSON.parse(JSON.stringify(DEF));all();rCmp()}).catch(()=>{});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 // breakdown popup
