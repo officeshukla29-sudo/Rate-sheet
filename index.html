@@ -1114,8 +1114,8 @@ async function nat(buf){const v=new DataView(buf),u=new Uint8Array(buf),TD=new T
 const sj=()=>window.XLSX?0:new Promise((a,b)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=a;s.onerror=b;document.head.appendChild(s)});
 async function readX(f){const b=await f.arrayBuffer();try{if(!window.DecompressionStream)throw 0;return await nat(b)}catch(e){await sj();const w=XLSX.read(b);return XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,raw:true,defval:null})}}
 function toRecs(rows){let h=-1;for(let i=0;i<Math.min(rows.length,40);i++)if((rows[i]||[]).some(c=>String(c).trim().toUpperCase()==="MARKETED BY")){h=i;break}if(h<0)return null;
- const ix={};rows[h].forEach((c,i)=>{if(c!=null)ix[String(c).trim().toUpperCase()]=i});const g=(r,k)=>r[ix[k]]==null?"":r[ix[k]],s=(r,k)=>String(g(r,k)).trim(),out=[];
- for(let i=h+1;i<rows.length;i++){const r=rows[i];if(!r||!s(r,"MARKETED BY"))continue;const m=s(r,"MARKETED BY").toLowerCase();
+ const ix={};rows[h].forEach((c,i)=>{if(c!=null)ix[String(c).trim().toUpperCase()]=i});const g=(r,k)=>r[ix[k]]==null?"":r[ix[k]],s=(r,k)=>String(g(r,k)).trim(),out=[];const rk=Object.keys(ix).find(k=>/REFER/.test(k)&&!/ENTRY|SOURCE|STATUS|TYPE/.test(k));
+ for(let i=h+1;i<rows.length;i++){const r=rows[i];if(!r||!s(r,"MARKETED BY"))continue;let m=s(r,"MARKETED BY").toLowerCase();if(rk&&/refer/i.test(s(r,"ENTRY SOURCE"))&&s(r,rk))m=s(r,rk).toLowerCase();
   if("PAID DATE" in ix)out.push({k:"p",u:s(r,"USERNAME").toLowerCase(),d:iso(g(r,"PAID DATE")),b:s(r,"BRANCH").toUpperCase(),m,es:s(r,"ENTRY SOURCE"),bw:+g(r,"DOWN BW")||0,t:+g(r,"TENURE")||0,pr:+g(r,"PRR")||0,o:+g(r,"OTR")||0,a:+g(r,"TOTAL AMT PAID")||0});
   else if("PAYMENT STATUS" in ix)out.push({k:"i",u:s(r,"USERNAME").toLowerCase(),d:iso(g(r,"CREATE DATE")),b:(s(r,"SUPPORT ZONE")||s(r,"MKT BY BRANCH")).toUpperCase(),m,es:s(r,"ENTRY SOURCE"),ds:s(r,"DESIGNATION"),ps:s(r,"PAYMENT STATUS").toUpperCase()})}
  return out}
@@ -1203,10 +1203,13 @@ function op(){o.classList.add("on");render();pull()}
 $("bpx").onclick=()=>o.classList.remove("on");$("bpim").onclick=pick;$("bpf").onchange=e=>imp([...e.target.files]);
 o.addEventListener("click",e=>{if(e.target.id==="bpim2")return pick();if(e.target.id==="bpsync")return push();if(e.target.id==="bpclr"){if(confirm("Delete ALL imported data (all branches) from this device and the cloud?")){S.inst=[];S.paid=[];S.hs={};S.cl=[];V=null;X={};save();tick();render();push()}return}if(e.target.id==="bpcsv")return exportCsv();if(e.target.id==="bpbk"){V=null;return render()}const m=e.target.closest("[data-m]"),b=e.target.closest("[data-b]");if(m){X[m.dataset.m]=!X[m.dataset.m];render()}else if(b&&!e.target.closest("input")){V=b.dataset.b;render();$("bpb").scrollTop=0}});
 o.addEventListener("change",e=>{const t=e.target;if(t.id==="bpsel"){V=t.value||null;return render()}if(t.id==="bpel"){EF=t.value;return render()}const k={bps:"st",bpa:"as",bpe:"en"}[t.id];if(k&&t.value){S[k]=t.value;S.ed=1}else if(t.id==="bptx")S.tax=t.checked?1:0;else return;save();tick();render();if(ADM())push(1)});
-function rep(){const{B,p}=agg(),bs=V&&B.find(x=>x.n===V)?[B.find(x=>x.n===V)]:B,L=[],fd=d=>new Date(d).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});let ti=0,ts=0,tr=0;
- L.push("📊 *Branch Performance Report*","📅 "+fd(S.st)+" – "+fd(S.as)+" ("+p.el+" days)","");
- bs.forEach(b=>{ti+=b.ins;ts+=b.s;tr+=b.rev;L.push("🏢 *"+b.n+"*","Installation: "+b.ins,"Paid Sales: "+b.s,"Revenue: "+R(b.rev));b.ms.forEach(x=>L.push("• "+nm(x.m)+" — Installation "+x.ins+" · Paid Sales "+x.s+" · Revenue "+R(x.rev)));L.push("")});
- L.push("✅ *TOTAL*","Installation: "+ti,"Paid Sales: "+ts,"Revenue: "+R(tr));return L.join("\n")}
+function rep(){const{B,p}=agg(),bs=V&&B.find(x=>x.n===V)?[B.find(x=>x.n===V)]:B,L=[],fd=d=>new Date(d).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});let ti=0,ts=0,tr=0,tp=0,tl=0;const all=bs.reduce((a,b)=>a+b.s,0),sh=v=>all?(Math.round(v/all*1000)/10)+"%":"0%",lk=x=>x.role==="Channel Partner"||x.ok?0:x.gross;
+L.push("📊 *Branch Performance Report*","📅 "+fd(S.st)+" – "+fd(S.as)+" ("+p.el+" days)","");
+bs.forEach(b=>{const bl=b.ms.reduce((a,x)=>a+lk(x),0);ti+=b.ins;ts+=b.s;tr+=b.rev;tp+=b.inc;tl+=bl;
+L.push("🏢 *"+b.n+"*","Installation: "+b.ins+" · Paid Sales: "+b.s+" ("+sh(b.s)+" of total)","Revenue: "+R(b.rev),"💵 Payable Incentive: *"+R(b.inc)+"*"+(bl?" · 🔒 Locked: "+R(bl):""));
+b.ms.forEach((x,i)=>{L.push((i+1)+". "+nm(x.m)+" ("+x.role+")","   Install "+x.ins+" · Paid "+x.s+" ("+sh(x.s)+") · Rev "+R(x.rev),"   💵 "+(x.role==="Channel Partner"?"n/a":x.ok?"Incentive "+R(x.inc):"🔒 Locked "+R(x.gross)+" (min "+x.min+", has "+x.s+")"))});
+L.push("")});
+L.push("✅ *TOTAL*","Installation: "+ti+" · Paid Sales: "+ts+" (100% of total)","Revenue: "+R(tr),"💵 Total Payable Incentive: *"+R(tp)+"*"+(tl?" · 🔒 Locked: "+R(tl):""));return L.join("\n")}
 function repUI(){if(!S.inst.length&&!S.paid.length)return toast("Import the Excel files first");const t=rep(),m=document.createElement("div");m.className="mdl on";m.style.zIndex=160;
  m.innerHTML='<div class="mbox" style="max-width:460px"><h3>📤 Report</h3><pre style="white-space:pre-wrap;font:13px/1.5 Arial;background:#dcf8c6;border-radius:10px;padding:10px;max-height:50vh;overflow:auto;margin:8px 0"></pre><div class="bar"><button class="btn" data-a="c" style="width:auto;margin:0">Copy</button><button class="btn g" data-a="w" style="width:auto;margin:0">WhatsApp</button><button class="btn g" data-a="s" style="width:auto;margin:0">Share…</button></div><button data-a="x" style="background:#64748b">Close</button></div>';
  m.querySelector("pre").textContent=t;document.body.appendChild(m);
