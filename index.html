@@ -488,6 +488,153 @@ header .hb{padding-right:62px}
 .unp[open] summary::after{transform:rotate(180deg)}
 .unp summary small{color:#64748b}
 </style>
+<style id="theme-colorful">
+:root{--ink:#1e1b4b;--mut:#4c4f6b;--line:#e0e7ff;--bg:#f5f3ff;--teal:#7c3aed;--tealL:#ede9fe;--g1:#7c3aed;--g2:#ec4899;--g3:#f59e0b;--g4:#06b6d4}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 0% 0%,#fce7f3 0,transparent 35%),radial-gradient(circle at 100% 0%,#cffafe 0,transparent 35%),radial-gradient(circle at 50% 100%,#fef3c7 0,transparent 40%),#f5f3ff;background-attachment:fixed}
+header{background:linear-gradient(120deg,var(--g1),var(--g2) 50%,var(--g3));border-radius:0 0 28px 28px;box-shadow:0 14px 34px #7c3aed55;padding:22px 22px 24px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(#ffffff55,transparent 70%)}
+header h1{font-size:22px;letter-spacing:.3px;position:relative;z-index:1}
+nav{background:transparent;border-bottom:0;padding:14px 16px 6px;gap:8px}
+nav button{background:#fff;border-radius:999px;padding:9px 18px;color:var(--mut);box-shadow:0 3px 10px #7c3aed1a;transition:transform .15s}
+nav button:hover{transform:translateY(-2px)}
+nav button.on{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;box-shadow:0 6px 16px #ec489955}
+.card{background:#fff;border:0;border-radius:24px;padding:18px;box-shadow:0 10px 28px #7c3aed1f;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4))}
+.card:hover{box-shadow:0 16px 36px #7c3aed2e}
+.btn{background:linear-gradient(120deg,var(--g1),var(--g2));border-radius:999px;padding:10px 18px;box-shadow:0 6px 16px #ec489944;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #ec489955}
+.btn.g{background:linear-gradient(120deg,#64748b,#334155)}
+.chip{border-radius:999px;border-width:2px;background:#fff;box-shadow:0 2px 8px #0000000d}
+input,select,textarea{border:1.5px solid #c7d2fe;border-radius:14px;background:#fff;padding:9px 12px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--g1);box-shadow:0 0 0 4px #7c3aed22}
+.mdl{background:#1e1b4b88;backdrop-filter:blur(6px)}
+.mbox{border-radius:28px;box-shadow:0 24px 60px #1e1b4b55;border:0}
+table th{background:linear-gradient(120deg,var(--g1),var(--g2))!important;color:#fff}
+.bpc,.xw{border-radius:22px!important;box-shadow:0 10px 26px #7c3aed1a!important;border:0!important}
+.bph2{color:var(--ink);border-left:5px solid var(--g2)!important}
+.bs.ok{background:linear-gradient(120deg,#bbf7d0,#a7f3d0)}
+.bs.no{background:linear-gradient(120deg,#fecdd3,#fbcfe8)}
+#bpo{background:radial-gradient(circle at 0% 0%,#fce7f3 0,transparent 38%),radial-gradient(circle at 100% 8%,#cffafe 0,transparent 36%),#f5f3ff!important}
+#bpo .bph{background:linear-gradient(120deg,var(--g1),var(--g2) 50%,var(--g3))!important;border-radius:0 0 28px 28px!important}
+#bpo .bph b{font-size:20px}
+#bpb .bpf{background:linear-gradient(120deg,#ffffff,#fdf4ff)!important}
+#bpb .bpf .btn{background:linear-gradient(120deg,var(--g4),var(--g1))!important}
+</style>
+<style id="calc-up">
+#t0 .cards .card{transition:transform .2s,box-shadow .2s;border-radius:22px}
+#t0 .cards .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #7c3aed2e}
+#t0 .cards .card.best{box-shadow:0 0 0 3px #facc15,0 14px 32px #f59e0b44;animation:bestpulse 2.6s ease-in-out infinite}
+@keyframes bestpulse{50%{box-shadow:0 0 0 6px #facc1544,0 14px 32px #f59e0b55}}
+#t0 .cards .card .pm{display:block;margin-top:4px;color:#7c3aed;font-weight:700;font-size:12px}
+#t0 .cards .card b{transition:color .2s}
+#t0 .cards .card:hover b{color:#7c3aed}
+</style>
+<style id="calc-design">
+#t0 .panel{background:linear-gradient(160deg,#ffffff,#faf5ff);border:0;border-radius:24px;box-shadow:0 12px 30px #7c3aed1c;padding:16px}
+#t0 .cards{gap:14px}
+#t0 .card{background:linear-gradient(160deg,#ffffff,#f5f3ff);border:0;border-top:0;border-radius:24px;box-shadow:0 10px 26px #7c3aed1f;padding:18px;overflow:hidden;position:relative}
+#t0 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#7c3aed,#ec4899)}
+#t0 .card.low::before{background:linear-gradient(180deg,#06b6d4,#16a34a)}
+#t0 .card.best{box-shadow:0 0 0 3px #facc15,0 16px 36px #f59e0b44}
+#t0 .card b{font-size:24px;background:linear-gradient(90deg,#7c3aed,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+#t0 .card:hover{transform:translateY(-3px);transition:transform .2s}
+#t0 .card .pm{display:block;margin-top:4px;color:#7c3aed;font-weight:700;font-size:12px}
+.an{margin-top:16px;background:#fff;border-radius:24px;padding:18px;box-shadow:0 12px 30px #7c3aed1c}
+.an-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.an-h b{font-size:17px;color:#1e1b4b}.an-h span{color:#64748b;font-size:12px;font-weight:600}
+.an-row{margin:12px 0}
+.an-l{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;color:#1e1b4b}
+.an-l b{color:#7c3aed;white-space:nowrap}
+.an-tag{font-style:normal;background:#fef3c7;color:#92400e;border-radius:99px;padding:2px 8px;font-size:11px;margin-left:6px}
+.an-tr{height:14px;background:#ede9fe;border-radius:99px;overflow:hidden;margin-top:6px}
+.an-tr i{display:flex;height:100%;border-radius:99px;background:#c4b5fd;overflow:hidden;transition:width .6s ease}
+.an-tr s{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);text-decoration:none}
+.an-tr i{position:relative}
+.an-row.win .an-tr i{box-shadow:0 0 0 2px #facc15 inset}
+.an-leg{display:flex;gap:14px;font-size:12px;color:#475569;margin-top:6px}
+.an-leg s,.an-leg u{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle;text-decoration:none}
+.an-leg s{background:linear-gradient(90deg,#7c3aed,#ec4899)}.an-leg u{background:#c4b5fd}
+.an-tw{overflow-x:auto;margin-top:14px}
+.an-tb{width:100%;border-collapse:collapse;font-size:13px}
+.an-tb th{background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff;padding:9px;text-align:left}
+.an-tb td{padding:9px;border-bottom:1px dashed #e2e8f0}
+.an-tb tr.hl td{background:#fef9c3;font-weight:700}
+.an-ins{display:grid;gap:8px;margin-top:14px}
+.an-ins div{display:flex;gap:10px;align-items:center;background:linear-gradient(120deg,#f5f3ff,#fdf2f8);border-radius:16px;padding:10px 12px;font-size:13px;color:#1e1b4b}
+.an-ins span{font-size:18px}
+@media(max-width:640px){#t0 .card b{font-size:21px}.an{padding:14px}}
+</style>
+<style id="slider">
+.spd{display:flex;align-items:center;gap:12px;margin:6px 0 4px;padding:10px 12px;background:linear-gradient(120deg,#f5f3ff,#fdf2f8);border-radius:16px}
+.spd input[type=range]{flex:1;accent-color:#7c3aed;height:28px}
+.spd output{min-width:92px;text-align:right;font-weight:800;color:#7c3aed;font-size:14px;white-space:nowrap}
+</style>
+<style id="sugg-design">
+#tsg .panel{background:linear-gradient(160deg,#ffffff,#f0fdfa);border:0;border-radius:24px;box-shadow:0 12px 30px #0f766e1c;padding:16px}
+#tsg .row.rt{border-radius:18px;background:linear-gradient(120deg,#ffffff,#f0fdfa);box-shadow:0 6px 16px #0f766e12;margin:8px 0;padding:12px 14px;transition:transform .2s}
+#tsg .row.rt:hover{transform:translateY(-2px)}
+#tsg .row.rt.b{box-shadow:0 0 0 3px #facc15,0 12px 28px #f59e0b33}
+#tsg .btn{border-radius:999px}
+#tsg select,#tsg input[type=tel],#tsg input[type=text]{border:1.5px solid #99f6e4;border-radius:14px}
+</style>
+<style id="dark-all">
+html.dk{color-scheme:dark;--ink:#e2e8f0;--mut:#94a3b8;--line:#334155;--bg:#0b1220;--card:#111827;--card2:#1e293b;--tealL:#134e4a}
+html.dk body{background:var(--bg)!important;color:var(--ink)!important}
+html.dk header{box-shadow:0 10px 30px #00000080}
+html.dk nav{background:#0b1220!important;border-color:#1e293b!important}
+html.dk nav button{background:#1e293b!important;color:#cbd5e1!important;box-shadow:none!important}
+html.dk nav button.on{background:linear-gradient(120deg,#7c3aed,#ec4899)!important;color:#fff!important}
+html.dk .panel,html.dk .card,html.dk .bpc,html.dk .xw,html.dk .an,html.dk .mbox,html.dk .sum,html.dk .empty,html.dk .kpi,html.dk details.unp,html.dk .sheet .box{background:var(--card)!important;color:var(--ink)!important;border-color:#1f2937!important}
+html.dk .card h3,html.dk .card b,html.dk .panel h3,html.dk .mbox h3,html.dk h1,html.dk h2,html.dk h3{color:var(--ink)}
+html.dk .card small,html.dk .card span,html.dk .sub,html.dk .muted,html.dk .st i,html.dk .lg,html.dk .lg i,html.dk .hint,html.dk small{color:var(--mut)!important}
+html.dk .row,html.dk .row.rt,html.dk .sg-r,html.dk .an-tb td{background:transparent!important;color:var(--ink)!important;border-color:#334155!important}
+html.dk .row.rt,html.dk .cards .card,html.dk #t0 .card,html.dk #tsg .row.rt{background:linear-gradient(160deg,#111827,#0f172a)!important}
+html.dk input,html.dk select,html.dk textarea{background:#0f172a!important;color:var(--ink)!important;border-color:#334155!important}
+html.dk input::placeholder,html.dk textarea::placeholder{color:#64748b!important}
+html.dk .chip{background:#0f172a!important;color:var(--c,#a5b4fc)!important;border-color:var(--c,#6366f1)!important}
+html.dk .chip.on,html.dk .chip[aria-pressed=true]{color:#fff!important}
+html.dk .btn.g{background:linear-gradient(120deg,#475569,#1e293b)!important}
+html.dk .btn.alt{background:#1e293b!important;color:#c4b5fd!important}
+html.dk .btn.wa{background:linear-gradient(120deg,#16a34a,#059669)!important}
+html.dk .mdl{background:#000a}
+html.dk .mbox{box-shadow:0 24px 60px #000c!important}
+html.dk table th{background:linear-gradient(120deg,#5b21b6,#be185d)!important;color:#fff}
+html.dk .bpt td,html.dk .tbl td,html.dk .an-tb td,html.dk .bx td,html.dk .bx th{color:var(--ink)!important;border-color:#1f2937!important}
+html.dk .bx tbody tr.r:nth-child(even) td,html.dk .bpt tr:nth-child(even) td{background:#0f172a!important}
+html.dk .an-tb tr.hl td{background:#422006!important;color:#fde68a!important}
+html.dk .an-ins div{background:linear-gradient(120deg,#1e1b4b,#2e1065)!important;color:var(--ink)!important}
+html.dk .an-tr{background:#1e293b!important}
+html.dk .an-leg{color:var(--mut)}
+html.dk .spd{background:linear-gradient(120deg,#1e1b4b,#3b0764)!important}
+html.dk .spd output{color:#c4b5fd!important}
+html.dk .pill.ok{background:#064e3b!important;color:#a7f3d0!important}
+html.dk .pill.no{background:#450a0a!important;color:#fecaca!important}
+html.dk .pill.hot{background:#431407!important;color:#fed7aa!important}
+html.dk .bar,html.dk .an-tr,html.dk .stk{background:#1e293b!important}
+html.dk .ring::after{background:#111827!important}
+html.dk .ring::before{background:conic-gradient(#ec4899 calc(var(--p)*1%),#1e293b 0)}
+html.dk .ac{background:#1e293b!important;color:var(--ink)!important}
+html.dk #bpo{background:#0b1220!important}
+html.dk #bpo .bph{background:linear-gradient(120deg,#4c1d95,#9d174d 60%,#92400e)!important}
+html.dk #bpq0.bpsrch{background:linear-gradient(135deg,#1e1b4b,#134e4a 55%,#1e3a8a)!important}
+html.dk .bpp-box,html.dk .bpp-body,html.dk .bpp-foot{background:#0f172a!important;color:var(--ink)!important}
+html.dk .bpp-k,html.dk .bpp-bc,html.dk .bpp-search{background:#111827!important;color:var(--ink)!important;border-color:#334155!important}
+html.dk .bpp-k b,html.dk .bpp-bc b{color:var(--ink)}
+html.dk .bpp-bar,html.dk .bpp-stack{background:#1e293b!important}
+html.dk .bpp-foot{border-color:#1e293b!important}
+html.dk .bpp-sec{color:var(--ink)}
+html.dk .lbr{border-color:#1f2937!important;color:var(--ink)}
+html.dk .lbr:hover{background:#0f172a!important}
+html.dk .lbb{background:#1e293b!important}
+html.dk .rchip{background:#1e293b!important;color:var(--ink)!important}
+html.dk .unp summary{color:var(--ink)!important}
+html.dk .toast{background:#e2e8f0;color:#0f172a}
+html.dk .tb small,html.dk .trend small{color:var(--mut)!important}
+html.dk #adm{background:#0b1220!important;color:var(--ink)!important}
+html.dk #adm .amh{background:linear-gradient(120deg,#0f172a,#1e1b4b)!important}
+html.dk #adm input,html.dk #adm select{background:#0f172a!important;color:var(--ink)!important}
+html.dk .hc span,html.dk .hero p{color:#e2e8f0!important}
+</style>
 </head>
 <body><div id="spl"><div class="glow"></div><div class="lg"><span class="rg"></span><span class="rg r2"></span><span class="rg r3"></span><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path class="a3" d="M8 24a34 34 0 0148 0"/><path class="a2" d="M16 33a22 22 0 0132 0"/><path class="a1" d="M24 42a10 10 0 0116 0"/><circle cx="32" cy="51" r="3.5" fill="#fbbf24" stroke="none"/></svg></div><h1><span>Welcome to</span> <b>Rate Calculator</b></h1><div class="tag">Fast • Smart • Reliable</div><div class="pb"><i></i></div><div class="pc">0%</div><p class="dv">Developed by <b>Narayan Pokharel</b></p></div>
 <script>(function(){var e=document.getElementById("spl");try{if(sessionStorage.getItem("nsplash")){e.remove();return}sessionStorage.setItem("nsplash","1")}catch(x){}var s=Date.now(),p=e.querySelector(".pc"),t=setInterval(function(){var v=Math.min(100,Math.round((Date.now()-s)/30));p.textContent=v+"%";if(v>=100){clearInterval(t);e.classList.add("off");setTimeout(function(){e.remove()},600)}},60)})();</script>
@@ -502,7 +649,7 @@ header .hb{padding-right:62px}
  <div class="st">3. Extra device <i>(optional - keep "None" if not needed)</i></div>
  <div class="gr"><select id="at"><option value="">None</option><option>ATV</option><option>Beacon 1.1</option><option>Beacon 3.1</option></select> <span id="aqw" style="display:none">How many: <select id="aq"><option>1</option><option>2</option><option>3</option></select></span></div></div>
  <div class="panel"><div id="sm"></div><div class="cards" id="cards"></div>
- <div class="lg"><s>&#9632;</s> Renew charge &nbsp; <u>&#9632;</u> OTC (Rental + Drop-wire + Deposit) &nbsp; &middot; <i style="font-style:normal">Tap an amount to see the breakdown</i></div></div>
+ <div id="ana" class="an"></div><div class="lg"><s>&#9632;</s> Renew charge &nbsp; <u>&#9632;</u> OTC (Rental + Drop-wire + Deposit) &nbsp; &middot; <i style="font-style:normal">Tap an amount to see the breakdown</i></div></div>
  <div class="mdl" id="mdl" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
  <div class="panel"><h3 style="margin-top:0">💬 Customer Quote</h3>
  <div class="gr"><input id="qn" placeholder="Customer name (optional)"> <input id="sn" placeholder="Staff name"> <select id="ql"><option value="en">English</option><option value="ne">नेपाली</option></select> <select id="qs"><option value="c">🔥 Offer style</option><option value="s">Simple style</option></select></div>
@@ -589,12 +736,28 @@ function rCalc(){
  row("Drop-wire",i=>f(c[i].drop))+row("Deposit - ONT",i=>f(c[i].dO))+row("Deposit - STB",i=>f(c[i].dS))+row("Add-on: "+(AD.q?AD.q+"x "+AD.t:"none"),i=>f(c[i].ad))+
  row("OTC Total",i=>f(c[i].otc),"otc")+row("TOTAL PAYABLE (New Sales)",i=>ok?f(tot(i)):"N/A","tot")+row("Per Month (approx)",i=>ok?f(tot(i)/M[i]):"N/A")+row("Months",i=>M[i],"dim");
  const L=["1 Month","3 Months","6 Months","12 Months"];
- $("chips").innerHTML=`<div class="st">1. Choose package <i>(which type of connection?)</i></div><div class="gr">${P.map(x=>chip("cp",x,PL[x][0],x===p,0,PD[x])).join("")}</div><div class="st">2. Speed <i>(Mbps)</i></div><div class="gr">${bw.map(x=>chip("cb",x,"#0f766e",x==b)).join("")}</div>`;
+ $("chips").innerHTML=`<div class="st">1. Choose package <i>(which type of connection?)</i></div><div class="gr">${P.map(x=>chip("cp",x,PL[x][0],x===p,0,PD[x])).join("")}</div><div class="st">2. Speed <i>(Mbps)</i></div><div class="gr">${bw.map(x=>chip("cb",x,"#0f766e",x==b)).join("")}</div><div class="spd" data-bw="${bw.join(",")}"><input type="range" id="spd" min="0" max="${Math.max(0,bw.length-1)}" step="1" value="${Math.max(0,bw.indexOf(+b))}"><output id="spdo">${b} Mbps</output></div>`;
  $("sm").innerHTML=`<div class="sum">✔ Your choice: <b>${PD[p]}</b> | <b>${o}</b> ONT | <b>${b} Mbps</b>${S.stb[p]?` | TV box: <b>${S.stb[p]}</b>`:""}${AD.q?` | Extra: <b>${AD.q}x ${AD.t}</b>`:""}</div>`;
  $("aqw").style.display=AD.q?"":"none";
  const pm=D.map((_,i)=>tot(i)/M[i]),mn=Math.min(...pm);
  window.QX={c,pk,L};
- $("cards").innerHTML=ok?[1,2,3,0].map(i=>{const t=tot(i),w=Math.round(pk[i]/t*100);return `<div class="card${pm[i]===mn?" best":""}${i===0?" low":""}" data-i="${i}">${pm[i]===mn?"<i>Lowest / month</i>":""}<small>${L[i]}</small><b title="Tap to see breakdown">Rs ${f(t)}</b><small>Renew charge ${f(pk[i])} &middot; OTC ${f(c[i].otc)}</small>${DSC.on?`<small class="dsc">🏷 ${DSC.p}% off · was Rs ${f(pkgRaw(p,o,b,i))}</small>`:""}<div class="stk"><s style="width:${w}%"></s><u style="width:${100-w}%"></u></div><em>Rs ${f(pk[i]/M[i])} / month renew</em></div>`}).join(""):"";
+ $("cards").innerHTML=ok?[1,2,3,0].map(i=>{const t=tot(i),w=Math.round(pk[i]/t*100);return `<div class="card${pm[i]===mn?" best":""}${i===0?" low":""}" data-i="${i}">${pm[i]===mn?"<i>Lowest / month</i>":""}<small>${L[i]}</small><b title="Tap to see breakdown">Rs ${f(t)}</b><small>Renew charge ${f(pk[i])} &middot; OTC ${f(c[i].otc)}</small>${DSC.on?`<small class="dsc">🏷 ${DSC.p}% off · was Rs ${f(pkgRaw(p,o,b,i))}</small>`:""}<div class="stk"><s style="width:${w}%"></s><u style="width:${100-w}%"></u></div><em>Rs ${f(pk[i]/M[i])} / month renew</em><small class="pm">⚡ Rs ${f(pk[i]/M[i]/((+b)||1))} per Mbps / month</small></div>`}).join(""):"";
+  $("ana").innerHTML=(function(){if(!ok)return "";const ids=[1,2,3,0].filter(i=>tot(i)>0);if(!ids.length)return "";
+    const rows=ids.map(i=>{const t=tot(i),mo=pk[i]/M[i],ot=c[i].otc,yr=mo*12+ot,bm=mo/((+b)||1),ren=mo*12;return{i,l:L[i],t,mo,ot,yr,bm,ren}});
+    const cy=rows.reduce((a,x)=>x.yr<a.yr?x:a),cu=rows.reduce((a,x)=>x.t<a.t?x:a),cv=rows.reduce((a,x)=>x.bm<a.bm?x:a),hi=rows.reduce((a,x)=>x.yr>a.yr?x:a),mx=Math.max(1,hi.yr),save=hi.yr-cy.yr;
+    const pc=(a,z)=>z>0?Math.round(a/z*100):0;
+    return `<div class="an-h"><b>📊 Analysis</b><span>12-month cost · ${esc(String(b))} Mbps</span></div>
+    <div class="an-bars">${rows.map(x=>`<div class="an-row${x===cy?" win":""}"><div class="an-l"><span>${esc(x.l)}${x===cy?' <em class="an-tag">🏆 best 12-mo</em>':""}</span><b>Rs ${f(x.yr)}</b></div>
+      <div class="an-tr"><i style="width:${pc(x.yr,mx)}%"><s style="width:${pc(x.ren,x.yr)}%"></s></i></div></div>`).join("")}</div>
+    <div class="an-leg"><span><s></s> Renew (12 mo)</span><span><u></u> OTC (one-time)</span></div>
+    <div class="an-tw"><table class="an-tb"><tr><th>Option</th><th>Upfront</th><th>Monthly</th><th>12-mo</th><th>Rs/Mbps</th></tr>
+    ${rows.map(x=>`<tr class="${x===cu?"hl":""}"><td>${esc(x.l)}</td><td>${f(x.t)}</td><td>${f(x.mo)}</td><td>${f(x.yr)}</td><td>${f(x.bm)}</td></tr>`).join("")}</table></div>
+    <div class="an-ins">
+      <div><span>🏆</span> Cheapest over 12 months: <b>${esc(cy.l)}</b></div>
+      <div><span>💸</span> Lowest upfront cost: <b>${esc(cu.l)}</b> (Rs ${f(cu.t)})</div>
+      <div><span>⚡</span> Best value per Mbps: <b>${esc(cv.l)}</b></div>
+      <div><span>💰</span> Choosing <b>${esc(cy.l)}</b> over <b>${esc(hi.l)}</b> saves <b>Rs ${f(save)}</b> in 12 months</div>
+    </div>`;})();
  const nm=$("qn").value.trim(),ix=$("qm").checked?[1,2,3,0]:[1,2,3],dt=new Date().toLocaleDateString("en-CA"),bd=$("qb").checked,ne=$("ql").value==="ne",rn=i=>c[i].ont+c[i].sp+c[i].ss,dp=i=>c[i].dO+c[i].dS,NL=["१ महिना","३ महिना","६ महिना","१२ महिना"];
  const en=`📶 *New Connection Quote* (${dt})\n${nm?`Dear ${nm},\n`:""}*${p}* | ${o} | ${b} Mbps${AD.q?` + ${AD.q}x ${AD.t}`:""}\n\n`+ix.map(i=>[L[i],i]).map(([l,i])=>`✅ *${l}: Rs ${f(tot(i))}* (≈ Rs ${f(pk[i]/M[i])}/month renew)`+(bd?`\n     Renew charge ${f(pk[i])} + OTC ${f(c[i].otc)}`:"")).join("\n")+(bd?"\n\nOTC = Device Rental + Drop-wire + Deposit":"");
  const np=`📶 *नयाँ इन्टरनेट जडान - मूल्य विवरण* (${dt})\n${nm?`${nm} जी, नमस्कार!\n`:""}*${p}* | ${o} | ${b} Mbps${AD.q?` + ${AD.q}x ${AD.t}`:""}\n\n`+ix.map(i=>[NL[i],i]).map(([l,i])=>`✅ *${l}*\n`+(bd?`Renew charge रु ${f(pk[i])} + Rental रु ${f(rn(i))} + Drop-wire रु ${f(c[i].drop)} + Deposit रु ${f(dp(i))}\n`:"")+`👉 *जम्मा रु ${f(tot(i))} लाग्छ* (रिन्यु लगभग रु ${f(pk[i]/M[i])}/महिना)`).join("\n\n")+(bd?"\n\n(Rental मा VAT समावेश छ)":"");
@@ -710,7 +873,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  document.addEventListener("keydown",e=>{if(e.key==="Escape")mdl.classList.remove("on")});
  $("cc").addEventListener("click",()=>toast("Quote copied ✓"));$("img").addEventListener("click",()=>toast("Quote image ready ✓"));
  $("rs").onclick=()=>{$("cp").value="Internet Only";$("co").value="Wi-Fi 6";$("cb").value=100;$("at").value="";AD.t="";AD.q=0;$("qn").value="";$("qm").checked=false;$("qb").checked=true;last="";rCalc();toast("Reset ✓")};
- $("lq").oninput=rLog;$("qs").onchange=()=>{last="";rCalc()};
+ $("lq").oninput=rLog;document.addEventListener("input",e=>{if(e.target.id!=="spd")return;const a=e.target.parentNode.dataset.bw.split(",").map(Number),v=a[+e.target.value];$("cb").value=v;$("spdo").textContent=v+" Mbps"});document.addEventListener("change",e=>{if(e.target.id==="spd")rCalc()});$("qs").onchange=()=>{last="";rCalc()};
  try{const o=JSON.parse(localStorage.getItem(PK)||"null");if(o){$("cp").value=o.p;$("co").value=o.o;$("cb").value=o.b;$("ql").value=o.l;$("qb").checked=o.bd;$("qm").checked=o.m;if(o.t){$("at").value=o.t;AD.t=o.t;AD.q=o.q;$("aq").value=o.q}}}catch(e){}
  rCalc();})();
 
@@ -740,18 +903,23 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 
 // splash + package suggestion
 (function(){
- const PRE=[["👤 Single",2,1,0,0,0],["👨‍👩‍👧 Family",4,1,1,0,0],["🏠 Big family",6,2,2,0,0],["💼 Home office",2,2,1,1,0],["🏪 Shop/Cafe",5,1,1,0,2]],SG=Object.assign({m:3,l:1,t:1,c:0,w:0,g:0},(()=>{try{return JSON.parse(localStorage.getItem("nssg"))||{}}catch(e){return{}}})());let PK=0;const NL4=["१ महिना","३ महिना","६ महिना","१२ महिना"],tb=document.createElement("section");tb.className="tab";tb.id="tsg";tb.innerHTML=`<div class="hero" style="background:linear-gradient(120deg,#2563eb,#0f766e)"><h2>📡 Package Suggestion</h2><p>Pick a preset, match the devices - speed, price and message are ready automatically.</p></div><div class="panel" id="sg"></div>`;
+ const PRE=[["👤 Single",2,1,0,0,0],["👨‍👩‍👧 Family",4,1,1,0,0],["🏠 Big family",6,2,2,0,0],["💼 Home office",2,2,1,1,0],["🏪 Shop/Cafe",5,1,1,0,2]],SG=Object.assign({m:3,l:1,t:1,c:0,w:0,g:0},(()=>{try{return JSON.parse(localStorage.getItem("nssg"))||{}}catch(e){return{}}})());let PK=0,SGO=0;const NL4=["१ महिना","३ महिना","६ महिना","१२ महिना"],tb=document.createElement("section");tb.className="tab";tb.id="tsg";tb.innerHTML=`<div class="hero" style="background:linear-gradient(120deg,#2563eb,#0f766e)"><h2>📡 Package Suggestion</h2><p>Pick a preset, match the devices - speed, price and message are ready automatically.</p></div><div class="panel" id="sg"></div>`;
  $("t0").insertAdjacentElement("afterend",tb);T.splice(1,0,"📡 Suggest");$("nav").innerHTML=T.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("");show(0);const sec=$("sg");let plan="Internet Only";
  const row=(k,ic,t)=>`<div class="sg-r"><span>${ic} ${t}</span><span><button class="st" data-k="${k}" data-d="-1">−</button><span class="n">${SG[k]}</span><button class="st" data-k="${k}" data-d="1">+</button></span></div>`;
  function msg(o){const ne=$("ql").value==="ne",c=($("qn").value||"").trim(),sn=($("sn").value||"").trim(),L=ne?NL4:CL,d=`📱${SG.m} 💻${SG.l} 📺${SG.t}${SG.c?` 📹${SG.c}`:""}`;
   const ln=o.r.map(r=>`${r.i===o.b?"🏆":"✨"} ${L[r.i]}: ${ne?"रिन्यु रु":"Renew Rs"} ${f(r.k)} + OTC ${f(r.ot)} = *${ne?"रु":"Rs"} ${f(r.t)}*${r.i===o.b?(ne?" — सबैभन्दा बचत":" — BEST VALUE"):""}`).join("\n");
   return ne?`📶 *इन्टरनेट प्याकेज सुझाव*\n${c?`नमस्कार ${c} जी! 👋`:"नमस्कार! 👋"}\nतपाईंको ${d} चल्ने भएकाले *${o.rec} Mbps* तपाईंलाई सबैभन्दा उपयुक्त छ — सबै डिभाइस एकैसाथ बिना अड्किई चल्छ ⚡${o.alt?`\n(भविष्यका लागि ${o.alt} Mbps पनि राम्रो विकल्प हो)`:""}\n\n💰 *${plan}* | ${o.ont} | ⚡${o.rec} Mbps\n${ln}\n\n👉 आजै बुक गर्नुहोस् – *YES* रिप्लाई गर्नुहोस् 📞${sn?"\n— "+sn:""}`
   :`📶 *Internet Package Suggestion*\n${c?`Hi ${c}! 👋`:"Hello! 👋"}\nWith ${d} (mobile/laptop/TV) in use, *${o.rec} Mbps* is the best fit - every device runs smoothly together ⚡${o.alt?`\n(For future growth, ${o.alt} Mbps is also a great option)`:""}\n\n💰 *${plan}* | ${o.ont} | ⚡${o.rec} Mbps\n${ln}\n\n👉 Book today! Just reply *YES* 📞${sn?"\n— "+sn:""}`}
- function draw(){try{localStorage.setItem("nssg",JSON.stringify(SG))}catch(e){}const n=SG.m+SG.l+SG.t+Math.ceil(SG.c/2),hv=SG.w||SG.g,base=n<=3?65:n<=5?80:n===6?100:n===7?150:n===8?200:n<=10?400:n<=12?500:600,tg=hv?Math.max(base,200):base,sp=[...new Set(S.pk.filter(r=>r[0]===plan).map(r=>+r[2]))].sort((a,b)=>a-b),fi=sp.findIndex(x=>x>=tg),ri=fi<0?sp.length-1:fi,pks=[-1,0,1].filter(d=>sp[ri+d]!==undefined),rec=(PK=pks.includes(PK)?PK:0,sp[ri+PK]),alt=sp[sp.indexOf(rec)+1],ons=[...new Set(S.pk.filter(r=>r[0]===plan&&+r[2]===rec).map(r=>r[1]))],ont="Wi-Fi 6";
+ function anaSG(r,b,rec,ont){if(!r||!r.length)return "";const rows=r.map(x=>({i:x.i,l:CL[x.i],t:x.t,mo:x.m,ot:x.ot,yr:x.m*12+x.ot,ren:x.m*12}));
+  const cy=rows.reduce((a,x)=>x.yr<a.yr?x:a),hi=rows.reduce((a,x)=>x.yr>a.yr?x:a),mx=Math.max(1,hi.yr),save=hi.yr-cy.yr,pc=(a,z)=>z>0?Math.round(a/z*100):0;
+  return `<div class="an an-sg"><div class="an-h"><b>📊 12-month analysis</b><span>${rec} Mbps · ${ont}</span></div>
+    ${rows.map(x=>`<div class="an-row${x===cy?" win":""}"><div class="an-l"><span>${x.l}${x===cy?' <em class="an-tag">🏆 best 12-mo</em>':""}</span><b>Rs ${f(x.yr)}</b></div><div class="an-tr"><i style="width:${pc(x.yr,mx)}%"><s style="width:${pc(x.ren,x.yr)}%"></s></i></div></div>`).join("")}
+    <div class="an-ins"><div><span>💰</span> ${cy.l} vs ${hi.l}: save <b>Rs ${f(save)}</b> in 12 months</div></div></div>`}
+function draw(){try{localStorage.setItem("nssg",JSON.stringify(SG))}catch(e){}const n=SG.m+SG.l+SG.t+Math.ceil(SG.c/2),hv=SG.w||SG.g,base=n<=3?65:n<=5?80:n===6?100:n===7?150:n===8?200:n<=10?400:n<=12?500:600,tg=hv?Math.max(base,200):base,sp=[...new Set(S.pk.filter(r=>r[0]===plan).map(r=>+r[2]))].sort((a,b)=>a-b),fi=sp.findIndex(x=>x>=tg),ri=fi<0?sp.length-1:fi,pks=[-1,0,1].filter(d=>sp[ri+d]!==undefined),rec=(PK=pks.includes(PK)?PK:0,SGO&&sp.includes(SGO)?SGO:sp[ri+PK]),alt=sp[sp.indexOf(rec)+1],ons=[...new Set(S.pk.filter(r=>r[0]===plan&&+r[2]===rec).map(r=>r[1]))],ont="Wi-Fi 6";
   const r=[1,2,3].map(i=>{const k=pkg(plan,ont,rec,i),cc=calc(plan,ont,i),ot=cc.otc,t=k+ot;return{i,t,m:k/M[i],k,ot,cc}}).filter(x=>x.t>0),b=r.length?r.reduce((a,x)=>x.m<a.m?x:a).i:3,o={rec,alt,ont,r,b};window.__sgd={plan,o};
   sec.innerHTML=`<input id="sgn" placeholder="👤 Customer name (optional)" value="${esc($("qn").value||"")}" style="width:100%;margin-bottom:8px"><input id="sgt" type="tel" inputmode="numeric" placeholder="📞 Customer WhatsApp no. (98XXXXXXXX)" value="${esc(SG.ph||"")}" style="width:100%;margin-bottom:8px"><div class="bar" style="margin-bottom:6px">${PRE.map((x,k)=>`<button class="chip" data-p="${k}" style="--c:#0f766e">${x[0]}</button>`).join("")}</div><div class="sub">Device (mobile+laptop+TV): 1-3 = 65 · 4-5 = 80 · 6 = 100 · 7 = 150 · 8 = 200 · 9+ = 400/500/600. WFH/online class or 4K/Gaming = 200+ Mbps.</div>${row("m","📱","Mobile")}${row("l","💻","Laptop")}${row("t","📺","Smart TV")}${row("c","📹","CCTV camera")}
   <label class="sg-r"><span>💼 WFH / online class</span><input type="checkbox" data-c="w" ${SG.w?"checked":""}></label><label class="sg-r"><span>🎮 Gaming / 4K streaming</span><input type="checkbox" data-c="g" ${SG.g?"checked":""}></label><select id="sgp" style="width:100%">${opt(P,plan)}</select>
-  <div class="bar" style="margin-top:10px">${pks.map(d=>`<button class="chip${d===PK?" on":""}" data-t="${d}" style="--c:#2563eb">${d<0?"⬇ Budget":d>0?"⬆ Premium":"✅ Best fit"} ${sp[ri+d]}</button>`).join("")}</div><div class="sgo"><div>✅ Selected (${n} devices${hv?" + heavy use: 200+ Mbps":""})</div><div class="big">⚡ ${rec} Mbps</div><div style="height:8px;border-radius:8px;background:#99f6e455;margin:6px 0"><i style="display:block;height:100%;width:${Math.min(100,rec/6)}%;background:linear-gradient(90deg,#14b8a6,#2563eb);border-radius:8px"></i></div><div class="sub">${ont}${alt?` · Future-proof: ${alt} Mbps`:""}</div>${r.map(x=>`<div class="row rt${x.i===b?" b":""}"><span class="dn">${CL[x.i]}${x.i===b?" 🏆":""}</span><span class="tr"><span class="tt">Rs ${f(x.t)}</span><small>Renew ${f(x.k)} + OTC ${f(x.ot)}</small></span></div>`).join("")}</div>
+  <div class="bar" style="margin-top:10px">${pks.map(d=>`<button class="chip${d===PK?" on":""}" data-t="${d}" style="--c:#2563eb">${d<0?"⬇ Budget":d>0?"⬆ Premium":"✅ Best fit"} ${sp[ri+d]}</button>`).join("")}</div><div class="sgo"><div>✅ Selected (${n} devices${hv?" + heavy use: 200+ Mbps":""})</div><div class="big">⚡ ${rec} Mbps</div><div style="height:8px;border-radius:8px;background:#99f6e455;margin:6px 0"><i style="display:block;height:100%;width:${Math.min(100,rec/6)}%;background:linear-gradient(90deg,#14b8a6,#2563eb);border-radius:8px"></i></div><div class="sub">${ont}${alt?` · Future-proof: ${alt} Mbps`:""}</div><div class="spd" data-sp="${sp.join(",")}"><input type="range" id="sgsp" min="0" max="${Math.max(0,sp.length-1)}" step="1" value="${Math.max(0,sp.indexOf(rec))}"><output id="sgspo">${rec} Mbps</output></div>${r.map(x=>`<div class="row rt${x.i===b?" b":""}"><span class="dn">${CL[x.i]}${x.i===b?" 🏆":""}</span><span class="tr"><span class="tt">Rs ${f(x.t)}</span><small>Renew ${f(x.k)} + OTC ${f(x.ot)}</small></span></div>`).join("")}</div>${anaSG(r,b,rec,ont)}
   <div class="bar" style="margin-top:10px"><button class="btn" id="sgc">📋 Copy message</button><button class="btn" id="sgw">💬 WhatsApp</button><button class="btn g" id="sgu">Use in Calculator</button><button class="btn" id="sgs">✉ SMS</button><button class="btn" id="sgh">📤 Share</button><button class="btn g" id="sgm">⚖ Compare</button><button class="btn g" id="sgx">↺ Reset</button></div>`;
   $("sgc").onclick=e=>{const t=msg(o);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>e.target.textContent="Copied ✓").catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");e.target.textContent="Copied ✓"}catch(x){}a.remove()})};
   const nn=(SG.ph||"").replace(/\D/g,"").replace(/^0+/,""),num=nn.length===10?"977"+nn:nn;$("sgw").onclick=()=>window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg(o)),"_blank");$("sgt").oninput=e=>{SG.ph=e.target.value.replace(/\D/g,"");try{localStorage.setItem("nssg",JSON.stringify(SG))}catch(x){}};
@@ -759,9 +927,9 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   $("sgs").onclick=()=>{location.href="sms:"+(nn.length===10?nn:"")+"?&body="+encodeURIComponent(msg(o))};$("sgh").onclick=()=>{if(navigator.share)navigator.share({text:msg(o)}).catch(()=>{})};
   $("sgm").onclick=()=>{CM[0]=[plan,ont,rec];if(alt)CM[1]=[plan,ont,alt];rCmp();show(T.findIndex(t=>t.includes("Compare")))};$("sgx").onclick=()=>{Object.assign(SG,{m:3,l:1,t:1,c:0,w:0,g:0});PK=0;draw()};
   $("sgn").oninput=e=>{$("qn").value=e.target.value;$("qn").dispatchEvent(new Event("input"))};$("sgp").onchange=e=>{plan=e.target.value;draw()};window.__rqs&&window.__rqs()}
- sec.addEventListener("click",e=>{const c=e.target.closest("[data-p],[data-t]");if(!c)return;if(c.dataset.p!==undefined){const x=PRE[+c.dataset.p];Object.assign(SG,{m:x[1],l:x[2],t:x[3],w:x[4],c:x[5]});PK=0}else PK=+c.dataset.t;draw()});
+ sec.addEventListener("click",e=>{const c=e.target.closest("[data-p],[data-t]");if(!c)return;if(c.dataset.p!==undefined){const x=PRE[+c.dataset.p];Object.assign(SG,{m:x[1],l:x[2],t:x[3],w:x[4],c:x[5]});PK=0;SGO=0}else{PK=+c.dataset.t;SGO=0}draw()});
  sec.addEventListener("click",e=>{const b=e.target.closest("button.st");if(!b)return;SG[b.dataset.k]=Math.max(0,Math.min(20,SG[b.dataset.k]+ +b.dataset.d));draw()});
- sec.addEventListener("change",e=>{const c=e.target.dataset.c;if(c){SG[c]=e.target.checked?1:0;draw()}});window.__sg=()=>draw();
+ sec.addEventListener("change",e=>{const c=e.target.dataset.c;if(c){SG[c]=e.target.checked?1:0;draw()}});sec.addEventListener("input",e=>{if(e.target.id!=="sgsp")return;const a=e.target.parentNode.dataset.sp.split(",").map(Number),v=a[+e.target.value];SGO=v;$("sgspo").textContent=v+" Mbps"});sec.addEventListener("change",e=>{if(e.target.id==="sgsp")draw()});window.__sg=()=>draw();
  draw();})();
 
 // OneSignal server push (works when app is closed). Paste your App ID below.
@@ -1406,7 +1574,8 @@ function render(){const b=$("bpb");$("bpadm").textContent=ADM()?"👤 Staff view
  const nElig=L.filter(q=>!cp(q)).length;
  h+=`<div class="bpc bpf"><label>🏢 Branch <select id="bpsel"><option value="">All branches (${B.length})</option>${B.map(q=>`<option value="${XE(q.n)}"${q.n===cur?" selected":""}>${XE(q.n)} (${q.ins})</option>`).join("")}</select></label><label>🎯 Status <select id="bpel">${[["","All staff"],["ok","Eligible only"],["no","Not eligible yet"]].map(a=>`<option value="${a[0]}"${a[0]===EF?" selected":""}>${a[1]}</option>`).join("")}</select></label><label>👥 Role <select id="bprl">${[["","All roles"],["D2D Sales Team","D2D Sales only"],["Front Desk","Front Desk"],["Staff Refer","Staff Refer"],["Channel Partner","Channel partner"]].map(a=>`<option value="${a[0]}"${a[0]===RF?" selected":""}>${a[1]}</option>`).join("")}</select></label><label>📥 Entry source <select id="bpes"><option value="">All sources</option>${[...new Set(M.flatMap(x=>[...x.ess]))].filter(Boolean).sort().map(e=>`<option value="${XE(e)}"${e===ESF?" selected":""}>${XE(e)}</option>`).join("")}</select></label><button class="btn g" id="bpcsv" type="button" style="width:auto;margin:0">⬇ Excel (CSV)</button></div>
  <div class="bpc"><div class="bpg g4">${cell("Staff",L.length)}${cell("New Install",S2(q=>q.ins))}${cell("Paid Sales",S2(q=>q.s))}${cell("Revenue",R(S2(q=>q.rev)),"g")}${cell("Eligible",L.filter(q=>q.ok).length+" / "+nElig)}${cell("Payable Incentive",R(S2(q=>q.inc)),"a")}${cell("🔒 Locked (minimum not reached)",R(S2(q=>q.ok||cp(q)?0:q.gross)),"a")}${cell("Run Rate / day",F1(S2(q=>q.s)/p.el)+" · "+R(S2(q=>q.rev)/p.el))}</div><div class="sub" style="margin-top:8px">Eligibility minimum paid sales: <b>D2D 15</b> · Staff Refer 3 · Front Desk 10. Count slab 20+ sales. Tap a staff row to see the package-wise commission 👇</div></div>`;
- const FAV=(()=>{try{return JSON.parse(localStorage.getItem("nsbpfav")||"[]")}catch(e){return[]}})();
+ try{const P=agg().p||{},names=new Set(M.map(q=>q.m)),paidU=new Set(S.paid.map(r=>r.u)),seenU=new Map();S.inst.filter(r=>r.ps!=="PAID"&&names.has(r.m)&&!paidU.has(r.u)).forEach(r=>{if(!seenU.has(r.u))seenU.set(r.u,{u:r.u,m:r.m,b:r.b,d:r.d||r.ds||"",days:dAgo(r.d||r.ds)})});let budget=1500;SVn("nsdash",{t:Date.now(),me:EX(),left:P.left||0,SL:SL,MIN:MIN,B:B.map(q=>({n:q.n,ins:q.ins,s:q.s,rev:q.rev,inc:q.inc,ms:q.ms.length,el:q.ms.filter(x=>x.ok).length})),M:M.slice(0,400).map(q=>{const z=[...SL].reverse().find(t=>q.s>=t[0])||[0,0],nx=(SL.find(t=>t[0]>q.s)||[0])[0],all=q.sales||[],take=all.slice(0,Math.max(0,Math.min(60,budget)));budget-=take.length;return{m:q.m,b:q.b,role:q.role,ins:q.ins,s:q.s,rev:q.rev,pr:q.pr,ot:q.ot,pk:q.pk,oi:q.oi,bz:q.bz,inc:q.inc,ok:!!q.ok,min:MIN[q.role]||0,gross:q.gross||0,sl:z[0],sa:z[1]||0,nx,sales:take.map(a=>({u:a.u,d:a.d,b:a.b,pr:a.pr,pk:a.pk,oi:a.oi,bz:a.bz,bzf:!!a.bzf,ref:a.ref||"",t:a.t}))}}),U:[...seenU.values()].slice(0,300)})}catch(e){}
+const FAV=(()=>{try{return JSON.parse(localStorage.getItem("nsbpfav")||"[]")}catch(e){return[]}})();
 L.sort((a,c)=>(FAV.includes(c.m)?1:0)-(FAV.includes(a.m)?1:0));
 const tp=L.filter(q=>q.role!=="Channel Partner"&&q.s>0).slice().sort((a,c)=>c.s-a.s||c.rev-a.rev).slice(0,10);
 if(cur&&tp.length)h+=`<div class="bph2">🏆 Top performers — ${XE(cur)} <small>(tap for details)</small></div><div class="bpc">${tp.map((q,i)=>`<div class="lbr" data-bpo="${XE(q.m)}"><span class="lbn">${["🥇","🥈","🥉"][i]||"#"+(i+1)}</span><b>${XE(nm(q.m))}</b><span class="lbs">${q.s} sales</span><span class="lbv">${R(q.rev)}</span><div class="lbb"><i style="width:${Math.round(q.s/tp[0].s*100)}%"></i></div></div>`).join("")}</div>`;
