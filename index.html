@@ -672,6 +672,31 @@ html.dk #tbz tr:nth-child(even) td{background:#0f172a}
 
 </style>
 <style id="zoom-hide">#zoomx{display:none!important}</style>
+<style id="bpq0-hide">#bpq0{display:none!important}</style>
+<style id="effsrch-css">
+#effw .bpsrch.bpsrch{padding:14px!important;margin:10px 12px 4px!important;border:0!important;border-radius:22px!important;background:linear-gradient(135deg,#0f172a,#0f766e 55%,#2563eb)!important;color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 30px #0f172a55!important}
+#effw .bpsrch.bpsrch::before{content:"";position:absolute;top:-60px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,#fde68a66,transparent 70%);pointer-events:none}
+#effw .bpsrch.bpsrch::after{content:"";position:absolute;bottom:-70px;left:-30px;width:180px;height:180px;background:radial-gradient(circle,#5eead455,transparent 70%);pointer-events:none}
+#effw .bpsrch .bpsh{position:relative;z-index:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:4px 6px 4px 14px;box-shadow:0 10px 24px #0f172a66}
+#effw .bpsrch .bpsi{font-size:18px;animation:bpp 2.4s ease-in-out infinite}
+@keyframes bpp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+#effw .bpsrch #effq{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font-size:16px!important;color:#0f172a;padding:10px 4px!important;min-height:44px;outline:0}
+#effw .bpsrch #effq::placeholder{color:#94a3b8;font-weight:600}
+#effw .bpsrch .bpqx{border:0;background:#e2e8f0;color:#334155;border-radius:50%;width:32px;height:32px;cursor:pointer;flex:none;font-weight:800}
+#effw .bpsrch .bpsm{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:12px 4px 8px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;opacity:.95}
+#effw .bpsrch .bpqc{background:#fde68a;color:#0f172a;border-radius:999px;padding:3px 11px;box-shadow:0 2px 8px #fde68a88}
+#effw .bpsrch .bpqs{position:relative;z-index:1;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#effw .bpsrch .bpqs::-webkit-scrollbar{display:none}
+#effw .bpsrch .bpav{flex:none;display:flex;align-items:center;gap:8px;background:#ffffff1c;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;font:inherit;transition:transform .15s,background .15s;backdrop-filter:blur(6px);animation:bpin .35s ease both}
+#effw .bpsrch .bpav:hover{background:#ffffff33}
+#effw .bpsrch .bpav:active{transform:scale(.94)}
+#effw .bpsrch .bpav i{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:12px;color:#0f172a;box-shadow:0 3px 8px #0006;flex:none}
+#effw .bpsrch .bpav span{font-weight:700;font-size:13px;white-space:nowrap}
+#effw .bpsrch .bpav small{font-size:10px;font-weight:700;opacity:.9;background:#ffffff2e;border-radius:8px;padding:1px 7px;white-space:nowrap}
+#effw .bpsrch .bpav mark{background:#fde68a;color:#0f172a;border-radius:4px;padding:0 2px}
+#effw .bpsrch .bpqe{color:#e2e8f0;font-size:13px;padding:8px 4px;font-weight:600}
+@keyframes bpin{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+</style>
 </head>
 <body><div id="spl"><div class="glow"></div><div class="lg"><span class="rg"></span><span class="rg r2"></span><span class="rg r3"></span><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path class="a3" d="M8 24a34 34 0 0148 0"/><path class="a2" d="M16 33a22 22 0 0132 0"/><path class="a1" d="M24 42a10 10 0 0116 0"/><circle cx="32" cy="51" r="3.5" fill="#fbbf24" stroke="none"/></svg></div><h1><span>Welcome to</span> <b>Rate Calculator</b></h1><div class="tag">Fast • Smart • Reliable</div><div class="pb"><i></i></div><div class="pc">0%</div><p class="dv">Developed by <b>Narayan Pokharel</b></p></div>
 <script>(function(){var e=document.getElementById("spl");try{if(sessionStorage.getItem("nsplash")){e.remove();return}sessionStorage.setItem("nsplash","1")}catch(x){}var s=Date.now(),p=e.querySelector(".pc"),t=setInterval(function(){var v=Math.min(100,Math.round((Date.now()-s)/30));p.textContent=v+"%";if(v>=100){clearInterval(t);e.classList.add("off");setTimeout(function(){e.remove()},600)}},60)})();</script>
@@ -1774,6 +1799,7 @@ let pl=0;async function pull(force){if(!navigator.onLine)return;if(pl){window.__
   const rs=await Promise.all(cf.br.filter(b=>vis(b.n)).map(async b=>[await gi("bpi_",b,b.i),await gi("bpp_",b,b.p)]));rs.forEach(r=>{ins.push(...r[0].map(UI));pad.push(...r[1].map(UP))});S.cl=cf.br}
  else{const[i,q]=await Promise.all([cget("bpinst"),cget("bppaid")]);ins=i?JSON.parse(i).map(UI):[];pad=q?JSON.parse(q).map(UP):[]}
  S.inst=ins;S.paid=pad;S.hs={};S.fx=EX();S.fa=ADM();Object.assign(S,{st:cf.st,as:cf.as,en:cf.en,tax:cf.tax,ts:cf.ts});S.cs="Synced "+stamp()+(cf.br?" · "+ins.length+" install / "+pad.length+" paid rows (your branch)":"");save();tick();try{render()}catch(e){}}catch(e){}finally{pl=0;if(window.__pq){window.__pq=0;setTimeout(pull,0)}}}
+window.nsCloud={get:(id)=>cget(id),put:(id,str)=>cput(id,str)};
 setInterval(()=>{if(!document.hidden)pull()},2e4);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});setTimeout(pull,1200);
 window.addEventListener("nsex",()=>{tick();if(o.classList.contains("on"))render();pull()});document.querySelector("header .hc").insertAdjacentHTML("beforeend",'<span id="hbp" style="cursor:pointer;display:inline-block!important">📈 Branch Perf</span><span id="himp" style="cursor:pointer;display:inline-block!important">📥 Import</span>');
 $("hbp").onclick=op;$("himp").onclick=pick;tick();window.NSBP={imp,agg,S:()=>S,toRecs,nat,push,pull};
@@ -2112,23 +2138,43 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
 })();</script><script>(function(){const b=document.getElementById("anatg"),a=document.getElementById("ana");if(!b||!a)return;
  b.onclick=()=>{const open=a.style.display!=="none";a.style.display=open?"none":"block";b.textContent=open?"📋 Show package table":"🔼 Hide package table"};})();</script><script>(function(){
  const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+ const loadD=()=>LSg("nsdash",{DI:[],DP:[],M:[]});
  const pad=n=>String(n).padStart(2,"0");
  const H=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const nmx=s=>String(s||"").split(/[._]/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
- const names=D=>{const st=new Set();(D.DI||[]).forEach(r=>r[0]&&st.add(r[0]));(D.DP||[]).forEach(r=>r[0]&&st.add(r[0]));return [...st].filter(n=>!/^[\s0\-]+$/.test(n)).sort()};
+ const names=D=>{const st=new Set();(D.DI||[]).forEach(r=>r[0]&&st.add(r[0]));(D.DP||[]).forEach(r=>r[0]&&st.add(r[0]));(D.M||[]).forEach(x=>x.m&&st.add(String(x.m).toLowerCase()));return [...st].filter(n=>!/^[\s0\-]+$/.test(n)).sort()};
  const findKey=(ns,txt)=>{const t=String(txt||"").trim().toLowerCase();if(!t)return null;const dot=t.replace(/\s+/g,".");return ns.find(n=>n===dot)||ns.find(n=>nmx(n).toLowerCase()===t)||ns.find(n=>n.includes(dot))||null};
 
+ let effMon="";
+ const cloudTargets=async()=>{try{if(!window.nsCloud)return null;const t=await window.nsCloud.get("bptgt");return t?JSON.parse(t):{}}catch(e){return null}};
+ const cloudSave=async(k,v)=>{try{if(!window.nsCloud)return false;const t=await window.nsCloud.get("bptgt");const map=t?JSON.parse(t):{};map[k]=v;await window.nsCloud.put("bptgt",JSON.stringify(map));return true}catch(e){return false}};
  function show(key,D){
   const body=document.getElementById("effr");if(!body)return;
-  const now=new Date(),ym=now.getFullYear()+"-"+pad(now.getMonth()+1),today=now.getDate(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=dim-today;
-  const ins=(D.DI||[]).filter(r=>r[0]===key&&String(r[1]).startsWith(ym)),paid=(D.DP||[]).filter(r=>r[0]===key&&String(r[1]).startsWith(ym));
-  const insN=ins.length,paidN=paid.length,rr=today?paidN/today:0,proj=Math.round(rr*dim);
+  const now=new Date(),todayIso=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  const addD=(iso,k)=>{const t=iso.split("-").map(Number);return new Date(Date.UTC(t[0],t[1]-1,t[2]+k)).toISOString().slice(0,10)};
+  const fmtG=iso=>{const t=iso.split("-").map(Number),MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return t[2]+" "+MN[t[1]-1]+" "+t[0]};
+  const bsParts=iso=>{const p=bsOf(iso).split(" ");return{name:p[0],day:+p[1]||1}};
+  const curName=bsParts(todayIso).name;
+  // every Nepali month that has data for this staff member (found automatically)
+  const dates=[...(D.DI||[]).filter(r=>r[0]===key).map(r=>r[1]),...(D.DP||[]).filter(r=>r[0]===key).map(r=>r[1])].filter(x=>x&&/^\d{4}-/.test(x));
+  const maxBy={};dates.forEach(iso=>{const n=bsParts(iso).name;if(!maxBy[n]||iso>maxBy[n])maxBy[n]=iso});
+  if(!maxBy[curName])maxBy[curName]=todayIso;
+  const months=Object.keys(maxBy).sort((a,b)=>maxBy[a].localeCompare(maxBy[b]));
+  if(!effMon||!maxBy[effMon])effMon=curName;
+  const mon=effMon,sample=maxBy[mon],len=NPL[NPM.indexOf(mon)]||30;
+  const startIso=addD(sample,-(bsParts(sample).day-1)),endIso=addD(startIso,len-1);
+  const isCur=mon===curName,endDay=isCur?Math.min(bsParts(todayIso).day,len):len,left=isCur?Math.max(0,len-endDay):0;
+  const inP=x=>x[1]>=startIso&&x[1]<=endIso&&x[1]<=todayIso;
+  const ins=(D.DI||[]).filter(r=>r[0]===key&&inP(r)),paid=(D.DP||[]).filter(r=>r[0]===key&&inP(r));
+  const insN=ins.length,paidN=paid.length,rr=endDay?paidN/endDay:0,proj=Math.round(rr*len);
   const tgts=LSg("nstg",{}),tg=+(tgts[key]||0),rem=Math.max(0,tg-paidN),need=left>0&&tg?rem/left:0;
   const conv=insN?Math.round(paidN/insN*100):0;
-  const rows=[];for(let d=today;d>=1;d--){const k=ym+"-"+pad(d);rows.push({d:k,i:ins.filter(x=>x[1]===k).length,p:paid.filter(x=>x[1]===k).length})}
-  let verdict=tg?(paidN>=tg?"✅ Target pugyo":(proj>=tg?"🟢 On track (pace le target pugcha)":"🔴 Behind — rate badhaunu parchha")):"Target set garnuhos";
+  const rows=[];for(let k=1;k<=endDay;k++){const g=addD(startIso,k-1);rows.push({d:g,lab:mon+" "+k,i:ins.filter(x=>x[1]===g).length,p:paid.filter(x=>x[1]===g).length})}
+  const verdict=tg?(paidN>=tg?"✅ Target pugyo":(proj>=tg?"🟢 On track (pace le target pugcha)":"🔴 Behind — rate badhaunu parchha")):"Target set garnuhos";
+  const monOpts=months.map(m=>'<option value="'+H(m)+'"'+(m===mon?' selected':'')+'>'+H(m)+' ('+H(fmtG(maxBy[m]))+' samma)</option>').join("");
   body.innerHTML=`
-   <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 2px"><b style="font-size:18px">${H(nmx(key))}</b><span style="font-size:12px;color:#64748b">${ym} · day ${today}/${dim} · ${left} din baki</span></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 2px"><b style="font-size:18px">${H(nmx(key))}</b><span style="font-size:12px;color:#64748b">${H(mon)} ${endDay}/${len} · ${H(fmtG(todayIso))} · ${left} din baki</span></div>
+   <div style="margin:10px 0"><select id="effmon" style="width:100%;padding:10px;border-radius:12px;border:1.5px solid #c4b5fd;font-size:15px;background:#fff">${monOpts}</select></div>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0">
      <div style="background:#f5f3ff;border-radius:16px;padding:12px"><small style="color:#64748b">INSTALL</small><div style="font-size:20px;font-weight:800">${insN}</div></div>
      <div style="background:#f5f3ff;border-radius:16px;padding:12px"><small style="color:#64748b">PAID</small><div style="font-size:20px;font-weight:800">${paidN}</div></div>
@@ -2138,40 +2184,56 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
    <div style="background:linear-gradient(120deg,#ecfeff,#f5f3ff);border-radius:18px;padding:14px;margin-bottom:12px">
      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>🎯 Monthly target</b>
        <input id="efft" type="number" min="0" value="${tg||""}" placeholder="e.g. 40" style="width:110px;padding:8px;border-radius:12px;border:1.5px solid #c4b5fd">
-       <button id="effs" style="border:0;border-radius:99px;padding:8px 14px;background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff;font-weight:800;cursor:pointer">💾 Save target</button></div>
+       <button id="effs" type="button" style="border:0;border-radius:99px;padding:8px 14px;background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff;font-weight:800;cursor:pointer">💾 Save target</button></div>
      <div style="margin-top:10px;font-size:14px;line-height:1.7">
        <div>Target: <b>${tg||"—"}</b> · Paid so far: <b>${paidN}</b> · Baki: <b>${tg?rem:"—"}</b></div>
        <div>${tg&&left>0?`Baki ${left} din ma din ko <b>${need.toFixed(1)}</b> paid chahinchha`:""}</div>
        <div><b>${verdict}</b></div>
        <div style="font-size:12px;color:#64748b">Install→Paid conversion: ${conv}%</div>
      </div></div>
-   <div style="font-weight:800;margin:6px 0">📅 Day-wise (${ym})</div>
+   <div style="font-weight:800;margin:6px 0">📅 Day-wise (${H(mon)} 1 → ${endDay})</div>
    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
-     <tr style="background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff"><th style="padding:8px;text-align:left">Date</th><th style="padding:8px">Install</th><th style="padding:8px">Paid</th></tr>
-     ${rows.map(r=>`<tr style="border-bottom:1px dashed #e2e8f0"><td style="padding:7px">${H(r.d)}</td><td style="padding:7px;text-align:center">${r.i}</td><td style="padding:7px;text-align:center;font-weight:700">${r.p}</td></tr>`).join("")||'<tr><td colspan="3" style="padding:10px;color:#64748b">Aaja samma data chhaina</td></tr>'}
+     <tr style="background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff"><th style="padding:8px;text-align:left">Day</th><th style="padding:8px">Install</th><th style="padding:8px">Paid</th></tr>
+     ${rows.map(r=>`<tr style="border-bottom:1px dashed #e2e8f0"><td style="padding:7px;white-space:nowrap"><b>${H(r.lab)}</b> <span style="color:#64748b">· ${H(fmtG(r.d))}</span></td><td style="padding:7px;text-align:center">${r.i}</td><td style="padding:7px;text-align:center;font-weight:700">${r.p}</td></tr>`).join("")||'<tr><td colspan="3" style="padding:10px;color:#64748b">Data chhaina</td></tr>'}
      <tr style="font-weight:800;background:#f5f3ff"><td style="padding:8px">TOTAL</td><td style="padding:8px;text-align:center">${insN}</td><td style="padding:8px;text-align:center">${paidN}</td></tr>
    </table></div>`;
-  const btn=document.getElementById("effs");
-  if(btn)btn.onclick=()=>{const v=Math.max(0,Math.round(+document.getElementById("efft").value||0));const t=LSg("nstg",{});t[key]=v;try{localStorage.setItem("nstg",JSON.stringify(t))}catch(e){}show(key,D)};
+  const ms=body.querySelector("#effmon");if(ms)ms.onchange=()=>{effMon=ms.value;show(key,D)};
+  const btn=body.querySelector("#effs");
+  if(btn)btn.onclick=async()=>{const v=Math.max(0,Math.round(+body.querySelector("#efft").value||0));const t=LSg("nstg",{});t[key]=v;try{localStorage.setItem("nstg",JSON.stringify(t))}catch(e){}const ok=await cloudSave(key,v);toast(ok?"☁️ Target cloud ma save bhayo":"Target yo device ma save bhayo (cloud offline)");show(key,D)};
+  // target saved from another device: pull it in
+  cloudTargets().then(map=>{if(!map||map[key]==null)return;const cur=LSg("nstg",{});if(+cur[key]!==+map[key]){cur[key]=map[key];try{localStorage.setItem("nstg",JSON.stringify(cur))}catch(e){}const b2=document.getElementById("effr");if(b2&&document.getElementById("effw"))show(key,D)}});
  }
 
  function open(){
-  const D=LSg("nsdash",null);
+  const D=loadD();
   const w=document.createElement("div");w.id="effw";w.style.cssText="position:fixed;inset:0;z-index:260;background:#0f172acc;display:flex;align-items:flex-end;justify-content:center";
-  w.innerHTML='<div style="background:#fff;color:#1e1b4b;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 16px 26px;box-shadow:0 -10px 40px #000a"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">👤 Staff Efficiency</h3><button id="effx" style="border:0;background:#ede9fe;color:#7c3aed;width:36px;height:36px;border-radius:50%;font-weight:800;cursor:pointer">✕</button></div><div id="effb"></div></div>';
+  w.innerHTML='<div style="background:#fff;color:#1e1b4b;width:100%;height:100%;max-width:100%;max-height:100vh;overflow:auto;border-radius:0;padding:max(16px,env(safe-area-inset-top,0px)) 16px 26px;box-shadow:none"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">👤 Staff Efficiency</h3><button id="effx" style="border:0;background:#ede9fe;color:#7c3aed;width:36px;height:36px;border-radius:50%;font-weight:800;cursor:pointer">✕</button></div>'
+   +'<div class="bpsrch" style="margin-top:12px"><div class="bpsh"><span class="bpsi">🔍</span><input id="effq" placeholder="Staff naam type garnuhos" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="effqx" class="bpqx" aria-label="Clear">✕</button></div><div class="bpsm"><span>⚡ Quick pick</span><span id="effqc" class="bpqc">0 staff</span></div><div id="effsg" class="bpqs"></div></div><div id="effr" style="margin-top:12px"></div></div>';
   document.body.appendChild(w);
-  w.querySelector("#effx").onclick=()=>w.remove();
-  w.addEventListener("click",e=>{if(e.target===w)w.remove()});
-  const b=w.querySelector("#effb");
-  if(!D||!((D.DI||[]).length||(D.DP||[]).length)){b.innerHTML='<div style="text-align:center;padding:14px 4px"><p style="color:#64748b;margin:0 0 12px">Data chhaina. Excel file import garnuhos, ya cloud sync pachhi automatically aaudachha.</p><button id="effimp" type="button" style="border:0;border-radius:99px;padding:12px 20px;background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff;font-weight:800;cursor:pointer">📥 Excel import</button></div>';const bi=b.querySelector("#effimp");if(bi)bi.onclick=()=>{const f=document.getElementById("bpf");if(f)f.click();else toast("Import unavailable")};return}
+  const q=w.querySelector("#effq"),sg=w.querySelector("#effsg"),rr=w.querySelector("#effr");
   const ns=names(D);
-  b.innerHTML='<input id="effq" list="effl" placeholder="🔎 Staff naam type garnuhos" style="width:100%;margin:12px 0;padding:12px;border-radius:14px;border:1.5px solid #c4b5fd;font-size:16px"><datalist id="effl">'+ns.map(n=>'<option value="'+H(n)+'">'+H(nmx(n))+'</option>').join("")+'</datalist><div id="effr"><p style="color:#64748b">Staff ko naam lekhera select garnuhos.</p></div>';
-  const q=b.querySelector("#effq");
-  const go=()=>{const k=findKey(ns,q.value);if(k)show(k,D)};
-  q.oninput=go;q.onchange=go;
+  const roles={};(D.M||[]).forEach(x=>{const k=String(x.m||"").toLowerCase();if(k&&!roles[k])roles[k]=x.role||""});
+  const sug=()=>{const t=q.value.trim().toLowerCase();
+    const list=ns.filter(n=>!t||n.includes(t.replace(/\s+/g,"."))||nmx(n).toLowerCase().includes(t));
+    const qc=w.querySelector("#effqc");if(qc)qc.textContent=list.length+" / "+ns.length+" staff";
+    sg.innerHTML=list.slice(0,40).map(n=>{const h=[...n].reduce((x,c)=>x+c.charCodeAt(0),0)%360,ini=(nmx(n).split(/\s+/).map(z=>z[0]||"").join("").slice(0,2)||"?").toUpperCase();return '<button type="button" class="bpav" data-eff="'+H(n)+'"><i style="background:linear-gradient(135deg,hsl('+h+' 90% 72%),hsl('+((h+50)%360)+' 90% 62%))">'+H(ini)+'</i><span>'+H(nmx(n))+'</span><small>'+H(roles[n]||"staff")+'</small></button>'}).join("")
+      ||(ns.length?'<div class="bpqe">😕 No staff match</div>':'<div class="bpqe">Data chhaina. Excel import garepachhi staff yaha aauchha.</div>')};
+  const go=()=>{const k=findKey(ns,q.value);
+    if(!k){rr.innerHTML=ns.length?'<p style="color:#64748b;margin:0">Suggestion bata staff chunnuhos.</p>':'<div style="text-align:center;padding:10px 0"><p style="color:#64748b;margin:0 0 12px">Data chhaina. Excel file import garnuhos.</p><button id="effimp" type="button" style="border:0;border-radius:99px;padding:12px 20px;background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff;font-weight:800;cursor:pointer">📥 Excel import</button></div>';return}
+    show(k,D)};
+  q.oninput=()=>{effLast=q.value;sug();go()};
+  w.querySelector("#effqx").onclick=()=>{q.value="";effLast="";sug();go();q.focus()};
+  w.querySelector("#effx").onclick=()=>w.remove();
+  w.addEventListener("click",e=>{if(e.target===w){w.remove();return}
+    const c=e.target.closest("[data-eff]");if(c){q.value=c.dataset.eff;effLast=q.value;sug();go();return}
+    const bi=e.target.closest("#effimp");if(bi){const f=document.getElementById("bpf");if(f)f.click();else toast("Import unavailable")}});
+  if(effLast)q.value=effLast;
+  sug();go();
+  q.focus();
+  const tm=setInterval(()=>{if(!document.getElementById("effw")){clearInterval(tm);return}const D2=loadD();if(names(D2).length!==names(D).length||(D2.DI||[]).length!==(D.DI||[]).length||(D2.DP||[]).length!==(D.DP||[]).length){clearInterval(tm);w.remove();open()}},4000);
  }
+ window.addEventListener("nsdash-updated",()=>{const w=document.getElementById("effw");if(!w)return;w.remove();open()});
 
- window.addEventListener("nsdash-updated",()=>{const w=document.getElementById("effw");if(!w)return;if(!w.querySelector("#effq")){w.remove();return open()}const D=LSg("nsdash",null);if(!D)return;const ns=names(D);const dl=w.querySelector("#effl");if(dl)dl.innerHTML=ns.map(n=>'<option value="'+H(n)+'">'+H(nmx(n))+'</option>').join("");const q=w.querySelector("#effq");if(q&&q.value.trim()){const k=findKey(ns,q.value);if(k)show(k,D)}});
  // "Others" sheet: add Staff Efficiency + zoom/update buttons
  const extend=()=>{const m=document.getElementById("msheet");if(!m||m.dataset.ext)return;m.dataset.ext="1";const g=m.querySelector(".mg");if(!g)return;
    g.insertAdjacentHTML("beforeend",'<button data-ext="zmo">A−</button><button data-ext="zmi">A+</button><button data-ext="zmr">100%</button><button data-ext="updq">🔄 Update</button>')};
