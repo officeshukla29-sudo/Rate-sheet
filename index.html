@@ -1532,7 +1532,7 @@ function agg(){const zu={};S.inst.forEach(r=>{if(r.u&&r.b)zu[r.u]=r.b});
   x.pp=x.ins?x.ip/x.ins:1;x.cut=0;/* 40% deduction (payment <98%) not applied currently */x.inc=(x.ok?x.gross*(x.cut?.6:1):0)+x.bz;x.sr=x.s/el;x.rr=x.rev/el;x.proj=Math.round(x.sr*tot);
   x.nt=x.role==="Channel Partner"?0:x.s<x.min?x.min:((SL.find(q=>q[0]>x.s)||[])[0]||0);x.need=x.nt?x.nt-x.s:0;x.rq=x.nt?(p.left>0?x.need/p.left:x.need):0});
  const L=Object.values(M).filter(x=>vis(x.b)),B={};L.forEach(x=>{const b=B[x.b]||(B[x.b]={n:x.b,ms:[],ins:0,ip:0,s:0,rev:0,inc:0});b.ms.push(x);b.ins+=x.ins;b.ip+=x.ip;b.s+=x.s;b.rev+=x.rev;b.inc+=x.inc});
- Object.values(B).forEach(b=>{b.ms.sort((a,c)=>c.rev-a.rev||c.s-a.s);b.sr=b.s/el;b.rr=b.rev/el});return{M:L,B:Object.values(B).sort((a,c)=>c.rev-a.rev),p}}
+ Object.values(B).forEach(b=>{b.ms.sort((a,c)=>c.rev-a.rev||c.s-a.s);b.sr=b.s/el;b.rr=b.rev/el});return{M:Object.values(M),B:Object.values(B).sort((a,c)=>c.rev-a.rev),p}}
 // ---- ticker ----
 function tick(){let n=$("bpn");if(!n){n=document.createElement("div");n.id="bpn";n.innerHTML='<span class="bl">🏆 TOP</span><div class="bk"><span class="bt" id="bpt"></span></div>';{const a=document.querySelector(".mq");(a||$("lk")).insertAdjacentElement("afterend",n)}}
  if(!S.inst.length&&!S.paid.length){n.classList.remove("on");return}const{M}=agg();if(!M.length){n.classList.remove("on");return}const it=[...M].sort((a,c)=>c.rev-a.rev||c.s-a.s).slice(0,2).map((x,i)=>`${["🥇","🥈"][i]} ${nm(x.m)} — Installation ${x.ins} · Paid Sales ${x.s} · Revenue ${R(x.rev)}`);
@@ -1605,7 +1605,7 @@ function mergeN(M){const g={},OV=localStorage.getItem("nscalc")!=="br";M.forEach
  if(OV){const cp=top.role==="Channel Partner",sl=[...SL].reverse().find(q=>o.s>=q[0]),slab=sl?sl[1]:0,ok=!cp&&o.s>=o.min,gross=o.pk+o.oi+slab;o=Object.assign(o,{slab,ok,gross,inc:(ok?gross:0)+o.bz})}
  return Object.assign({},top,o);
  })}
-function pick2(M,B){const cur=V||(B.length===1?B[0].n:null),br=cur?B.find(q=>q.n===cur):null;let L=(br?br.ms:mergeN(M)).slice().sort((a,c)=>(c.ok?1:0)-(a.ok?1:0)||c.s-a.s||c.rev-a.rev);if(EF==="ok")L=L.filter(q=>q.ok);else if(EF==="no")L=L.filter(q=>!q.ok&&q.role!=="Channel Partner");if(RF)L=L.filter(q=>q.role===RF);if(ESF)L=L.filter(q=>q.ess.has(ESF));return{cur,L}}
+function pick2(M,B){const cur=V||null,br=cur?B.find(q=>q.n===cur):null;let L=(br?br.ms:mergeN(M)).slice().sort((a,c)=>(c.ok?1:0)-(a.ok?1:0)||c.s-a.s||c.rev-a.rev);if(EF==="ok")L=L.filter(q=>q.ok);else if(EF==="no")L=L.filter(q=>!q.ok&&q.role!=="Channel Partner");if(RF)L=L.filter(q=>q.role===RF);if(ESF)L=L.filter(q=>q.ess.has(ESF));return{cur,L}}
 function exportCsv(){const{M,B}=agg(),{cur,L}=pick2(M,B),q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',r=Math.round,rows=[["Branch","Staff","Role","New Install","Installed & Paid","Paid Sales","Min Sales","Status","Revenue","Sales/day","Rev/day","Package Comm","OTR 10%","Count Slab","Gross","Payable"]];
  L.forEach(x=>rows.push([x.b,nm(x.m),x.role,x.ins,x.ip,x.s,x.min||"",x.role==="Channel Partner"?"Channel":x.ok?"Eligible":"Not eligible",r(x.rev),F1(x.sr),r(x.rr),r(x.pk),r(x.oi),x.slab,r(x.gross),r(x.inc)]));
  rows.push([],["Branch","Staff","Package (Mbps)","Tenure (months)","Sales","Revenue","Rate/sale","Package Comm","OTR Revenue","OTR 10%","Total Comm"]);
