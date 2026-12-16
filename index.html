@@ -4,7 +4,7 @@
 <script>try{window.LANG=localStorage.getItem("nslang")==="ne"?"ne":"en"}catch(e){window.LANG="en"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e"><meta name="app-version" content="2026-12-15-b"><title>New Sales Rate Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e"><meta name="app-version" content="2026-12-16-a"><title>New Sales Rate Calculator</title>
 <style>
 :root{--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--bg:#f8fafc;--teal:#0f766e;--tealL:#ccfbf1}
 *{box-sizing:border-box}
@@ -816,6 +816,83 @@ html.dk #effinc .cs-wrap{color:#e2e8f0}
 html.dk #effinc .cs-leg{color:#cbd5e1}
 html.dk #effinc .cs-tools button{background:#1e1b4b;color:#c7d2fe}
 @media print{#effinc .cs-tools{display:none}#effinc .cs-card{box-shadow:none;break-inside:avoid}}
+</style>
+<style id="global-design">
+:root{--gd-ink:#1e1b4b;--gd-mut:#64748b;--gd-line:#e2e8f0;--gd-card:#ffffff;--gd-a:#7c3aed;--gd-b:#ec4899;--gd-c:#f59e0b;--gd-d:#0f766e;--gd-r:20px;--gd-sh:0 10px 28px #4c1d9518}
+html,body{font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.2px;font-weight:800}
+.panel,.card,.bpc,.an,.mbox,.bpp-box,.cs-card,.cs-branch,.empty{border-radius:var(--gd-r)!important}
+.panel,.card,.bpc,.an{box-shadow:var(--gd-sh)}
+.btn{border-radius:14px!important;font-weight:700;letter-spacing:.1px;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+.chip{border-radius:999px!important;font-weight:700}
+input,select,textarea{font-family:inherit;border-radius:14px}
+table{font-variant-numeric:tabular-nums}
+table th{font-size:12px;letter-spacing:.3px;text-transform:none}
+table td{transition:background .15s}
+table tr:hover td{background:#faf5ff}
+nav button{font-weight:700;letter-spacing:.1px}
+.mbox h3{font-weight:800}
+.sub,.muted,small{color:var(--gd-mut)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#c4b5fd;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.dk{--gd-ink:#e2e8f0;--gd-mut:#94a3b8;--gd-line:#1f2937;--gd-card:#111827;--gd-sh:0 10px 28px #00000066}
+html.dk table tr:hover td{background:#1e1b4b!important}
+html.dk ::-webkit-scrollbar-thumb{background:#4c1d95}
+</style>
+<style id="palette">
+:root{--pal-p:#1d4ed8;--pal-s:#0ea5e9;--pal-a:#38bdf8;--pal-ok:#16a34a;--pal-bad:#dc2626;--pal-info:#38bdf8;--pal-grad:linear-gradient(120deg,#1e40af,#2563eb 55%,#0ea5e9)}
+.btn:not(.g):not(.alt):not(.wa),nav button.on,.chip.on,.bpp-tg,.bpp-foot button:not(.alt),.bpp-csv,#effw .bpp-tg{background:var(--pal-grad)!important;color:#fff!important;border-color:transparent!important}
+.btn.g{background:linear-gradient(120deg,#64748b,#334155)!important}
+.kpi::before,.bpp-k::before{background:var(--pal-grad)!important}
+.bph2{border-left-color:var(--pal-s)!important}
+table th{background:var(--pal-grad)!important;color:#fff!important}
+.bar i,.bpp-bar i,.cs-bar i,.lbb i{background:var(--pal-grad)!important}
+.bs.ok,.pill.ok{background:#dcfce7!important;color:#14532d!important}
+.bs.no,.pill.no{background:#fee2e2!important;color:#7f1d1d!important}
+.bs.hot,.pill.hot{background:#fef3c7!important;color:#78350f!important}
+a,.link{color:var(--pal-p)}
+</style>
+<script>
+(function(){const MAP={"#0f766e":"#1d4ed8","#2563eb":"#0ea5e9","#14b8a6":"#38bdf8","#0d9488":"#2563eb","#0891b2":"#1d4ed8","#06b6d4":"#38bdf8","#1e3a8a":"#1e40af"};
+ const fix=el=>{const st=el.getAttribute&&el.getAttribute("style");if(!st)return;let n=st;for(const k in MAP)n=n.split(k).join(MAP[k]);if(n!==st)el.setAttribute("style",n)};
+ const run=root=>{(root.querySelectorAll?root.querySelectorAll("[style]"):[]).forEach(fix);if(root.nodeType===1)fix(root)};
+ let t=null;const sched=()=>{clearTimeout(t);t=setTimeout(()=>run(document.body),250)};
+ const start=()=>{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});sched()};
+ if(document.body)start();else document.addEventListener("DOMContentLoaded",start);})();
+</script>
+<style id="wlink-theme">
+:root{--wl-blue:#1d4ed8;--wl-sky:#0ea5e9;--wl-ink:#0f172a;--wl-mut:#64748b;--wl-glass:rgba(255,255,255,.72);--wl-edge:rgba(255,255,255,.7);--wl-shadow:0 12px 40px rgba(30,64,175,.12);--wl-r:22px;--wl-ease:cubic-bezier(.2,.8,.2,1)}
+body{background:radial-gradient(1200px 600px at 10% -10%,#dbeafe 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#e0f2fe 0,transparent 55%),#f8fbff!important;color:var(--wl-ink)}
+header,.top,#bpo .bph{background:linear-gradient(120deg,#1e3a8a,#1d4ed8 55%,#0ea5e9)!important;box-shadow:0 14px 40px rgba(29,78,216,.25)!important}
+/* glassmorphism */
+.panel,.card,.bpc,.an,.bpp-k,.kpi,.bpp-bc,.cs-card,.cs-branch,.lbr,.row.rt,.empty,details.unp,.mbox,.bpp-box{background:var(--wl-glass)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--wl-edge)!important;box-shadow:var(--wl-shadow)!important;border-radius:var(--wl-r)!important}
+/* bento grid: first KPI tile wider */
+.grid,.bpp-kg{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important;gap:14px!important}
+.grid>.kpi:first-child,.bpp-kg>.bpp-k:first-child{grid-column:span 2}
+/* micro-animations */
+@keyframes wlUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel,.card,.bpc,.an,.kpi,.bpp-k,.bpp-bc,.cs-card{animation:wlUp .45s var(--wl-ease) both}
+.card:hover,.kpi:hover,.bpp-k:hover,.bpp-bc:hover,.bpc:hover,.cs-card:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(29,78,216,.18)!important;transition:transform .25s var(--wl-ease),box-shadow .25s var(--wl-ease)}
+.row:hover,.lbr:hover,table tr:hover td{background:rgba(219,234,254,.55)!important;transition:background .2s}
+.btn,.chip,nav button,.bpp-foot button{transition:transform .2s var(--wl-ease),box-shadow .2s var(--wl-ease),background .2s}
+.btn:hover,.chip:hover,nav button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(29,78,216,.25)}
+nav button.on{box-shadow:0 8px 22px rgba(29,78,216,.35)}
+nav button .ico,nav button:hover .ico{transition:transform .3s var(--wl-ease)}
+nav button:hover .ico{transform:scale(1.15) rotate(-6deg)}
+/* typography */
+body,button,input,select,td,th{font-family:"Inter","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.3px;color:var(--wl-ink)}
+.sub,.muted,small{color:var(--wl-mut)}
+/* dark */
+html.dk{--wl-glass:rgba(15,23,42,.72);--wl-edge:rgba(148,163,184,.15);--wl-ink:#e2e8f0;--wl-mut:#94a3b8}
+html.dk body{background:radial-gradient(1000px 500px at 10% -10%,#0c4a6e 0,transparent 60%),#020617!important}
+@media (prefers-reduced-motion:reduce){.panel,.card,.bpc,.an,.kpi,.bpp-k,.bpp-bc,.cs-card{animation:none!important}}
 </style>
 </head>
 <body><div id="spl"><div class="glow"></div><div class="lg"><span class="rg"></span><span class="rg r2"></span><span class="rg r3"></span><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path class="a3" d="M8 24a34 34 0 0148 0"/><path class="a2" d="M16 33a22 22 0 0132 0"/><path class="a1" d="M24 42a10 10 0 0116 0"/><circle cx="32" cy="51" r="3.5" fill="#fbbf24" stroke="none"/></svg></div><h1><span>Welcome to</span> <b>Rate Calculator</b></h1><div class="tag">Fast • Smart • Reliable</div><div class="pb"><i></i></div><div class="pc">0%</div><p class="dv">Developed by <b>Narayan Pokharel</b></p></div>
@@ -1642,7 +1719,7 @@ function showMsg(v){return new Promise(res=>{if(document.hidden&&window.Notifica
   const done=()=>{m.remove();res()};m.querySelector(".amok").onclick=done;m.onclick=e=>{const r=e.target.closest("[data-r]");if(r){api("replies","POST",{uid,n:localStorage.getItem("nsname")||"?",text:r.dataset.r,re:String(v.text).slice(0,40),t:Date.now()}).catch(()=>{});toast("Reply sent ✓");done()}}})}
  let polling=0;async function poll(){if(polling||!ON()||!navigator.onLine)return;polling=1;try{const mine=await api("msgs/"+uid)||{},all=await api("msgs/_all")||{},seen=JSON.parse(localStorage.getItem("nsmseen")||"[]"),list=[];
    Object.entries(mine).forEach(([k,v])=>list.push(["m",k,v]));Object.entries(all).forEach(([k,v])=>{if(!seen.includes(k)&&(!v.br||v.br===(localStorage.getItem("nsex")||"").toUpperCase().trim()))list.push(["a",k,v])});list.sort((a,b)=>(a[2].t||0)-(b[2].t||0));
-   for(const [kind,k,v] of list){if(kind==="a")seen.push(k);else api("msgs/"+uid+"/"+k,"DELETE").catch(()=>{});if(v.type==="hold"||v.type==="unhold"){holdCtl(v);continue}await showMsg(v)}localStorage.setItem("nsmseen",JSON.stringify(seen.slice(-60)))}catch(e){}polling=0}
+   for(const [kind,k,v] of list){if(kind==="a")seen.push(k);else api("msgs/"+uid+"/"+k,"DELETE").catch(()=>{});if(v.bc&&Date.now()-(+v.t||0)>12e4)continue;if(v.type==="hold"||v.type==="unhold"){holdCtl(v);continue}await showMsg(v)}localStorage.setItem("nsmseen",JSON.stringify(seen.slice(-60)))}catch(e){}polling=0}
  setInterval(()=>{if(!document.hidden)poll()},20000);setTimeout(poll,3000);window.__admPoll=poll;window.__admBeat=beat;holdCheck();setInterval(holdCheck,30000);
  // ----- admin side
  const ago=ms=>{const s=Math.floor(ms/1e3);return s<60?s+"s":s<3600?Math.floor(s/60)+" min":Math.floor(s/3600)+" hr"};
@@ -1665,7 +1742,7 @@ $("ampw").onclick=()=>{const age=prompt("Quick check: how many years old are you
    {const bl=[...new Set(rows.map(r=>r.ex||"—"))].sort(),sel=$("amby"),onBy={};if(sel&&sel._k!==bl.join("|")){sel._k=bl.join("|");sel.innerHTML='<option value="">All branches</option>'+bl.map(b=>`<option value="${esc(b)}"${b===abr?" selected":""}>${esc(b)}</option>`).join("")}rows.forEach(r=>{if(r.age<75e3&&r.vis){const b=r.ex||"—";onBy[b]=(onBy[b]||0)+1}});const obT=Object.entries(onBy).map(([b,c])=>`${esc(b)} <b>${c}</b>`).join(" · ")||"none online";$("aml").innerHTML=`<div class="ac">🏢 Online by branch: ${obT}</div>${rows.some(r=>r.age>864e5)?`<div class="ac" style="border-color:#f59e0b">⚠ Inactive over 1 day: <b>${rows.filter(r=>r.age>864e5).length}</b> <button class="chip on" data-inact="1" style="--c:#f59e0b;min-height:0;padding:4px 10px">✉ Message them</button></div>`:""}`+(shownRows(rows).length?shownRows(rows).map(r=>{const on=r.age<75e3&&r.vis,id=!on&&r.age<3e5;return`<div class="ac"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${on?"🟢":id?"🟡":"⚪"} ${esc(r.n)}${r.k===uid?" <small>(you)</small>":""}</b><button class="chip on" data-msg="${r.k}" data-nm="${esc(r.n)}" style="--c:#2563eb;min-height:0;padding:5px 10px">✉ Message</button><button class="chip" data-hold="${r.k}" style="--c:#dc2626;min-height:0;padding:5px 10px">⏸ Hold 48h</button><button class="chip" data-unhold="${r.k}" style="--c:#16a34a;min-height:0;padding:5px 10px">▶ Release</button></div><div class="sub">${on?"Active now":id?"Idle · "+ago(r.age)+" ago":"Offline · last seen "+ago(r.age)+" ago"} · ${esc(r.tab||"")} · 🏢 ${esc(r.ex||"—")}</div><div class="sub">🧾 ${r.q||0} quotes today · 📇 ${r.l||0} leads · Lv ${r.lv||1} · 📱 ${esc(r.dv||"")}</div></div>`}).join(""):'<div class="ac">No users yet.</div>')};
    const rp=await api("replies")||{},rr=Object.entries(rp).map(([k,v])=>({k,...v})).sort((a,b)=>b.t-a.t).slice(0,8);$("amrp").innerHTML=rr.length?`<div class="ac"><b>💬 Replies</b>${rr.map(r=>`<div class="sub"><b>${esc(r.n)}</b>: ${esc(r.text)} <small>(re: ${esc(r.re||"")}) · ${ago(Date.now()-r.t)} ago</small></div>`).join("")}</div>`:""}catch(e){$("amsum").innerHTML=`<div class="ac">❌ Could not load data (${esc(e.message)}). ${/429|too many/i.test(e.message)?"⏳ Server busy (too many requests). Paused for 1 minute, then it retries automatically. Avoid pressing Refresh repeatedly.":/fetch/i.test(e.message)?"📶 Network issue: check internet / firewall for firestore.googleapis.com, then press 🔄 Refresh.":"⚙ Check the URL/rules in Database."}</div>`}}
  function compose(target,nm){const m=document.createElement("div");m.className="mdl on";m.style.zIndex=180;m.innerHTML=`<div class="mbox"><h3>✉ Message to ${esc(nm)}</h3><textarea id="amtx" rows="4" placeholder="Write a message..." style="width:100%;border-radius:12px;padding:10px;font:inherit"></textarea><div class="bar" style="margin:8px 0">${["How is today's target going? 🎯","Please follow up on hot leads 🔥","Everyone did great work - thank you 🙏","Please be ready for the meeting 📞"].map(t=>`<button class="chip" data-t="${esc(t)}" style="--c:#0f766e;min-height:0;padding:5px 10px;font-size:12px">${esc(t)}</button>`).join("")}</div><button id="amsd">📤 Send</button><button id="amcn" style="background:#64748b">Cancel</button></div>`;document.body.appendChild(m);
-  m.onclick=e=>{const t=e.target.closest("[data-t]");if(t)$("amtx").value=t.dataset.t;if(e.target===m)m.remove()};$("amcn").onclick=()=>m.remove();$("amsd").onclick=async()=>{const x=$("amtx").value.trim();if(!x)return;try{if(target==="_inact"){await Promise.all(lastRows.filter(r=>r.age>864e5).map(r=>api("msgs/"+r.k,"POST",{from:"Admin",text:x,t:Date.now()})))}else await api("msgs/"+target,"POST",{from:"Admin",text:x,t:Date.now(),br:target==="_all"?abr:""});toast("Message sent ✓");m.remove()}catch(e){toast("Could not send ("+e.message+")")}}}
+  m.onclick=e=>{const t=e.target.closest("[data-t]");if(t)$("amtx").value=t.dataset.t;if(e.target===m)m.remove()};$("amcn").onclick=()=>m.remove();$("amsd").onclick=async()=>{const x=$("amtx").value.trim();if(!x)return;try{if(target==="_inact"){await Promise.all(lastRows.filter(r=>r.age>864e5).map(r=>api("msgs/"+r.k,"POST",{from:"Admin",text:x,t:Date.now(),keep:1})))}else if(target==="_all"){const act=lastRows.filter(r=>r.age<75e3&&r.vis&&(!abr||(r.ex||"—")===abr));await Promise.all(act.map(r=>api("msgs/"+r.k,"POST",{from:"Admin",text:x,t:Date.now(),bc:1})))}else await api("msgs/"+target,"POST",{from:"Admin",text:x,t:Date.now(),keep:1});toast("Message sent ✓");m.remove()}catch(e){toast("Could not send ("+e.message+")")}}}
  function open(){adm=adm||build();adm.classList.add("on");$("amwho").textContent="👤 "+(sessionStorage.getItem("nsadmid")||"admin");refresh();clearInterval(tmr);tmr=setInterval(()=>{if(!document.hidden)refresh()},20000);clearInterval(clk);const tk=()=>{$("amclk").textContent="🕘 "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit"})};tk();clk=setInterval(tk,1000)}
  function close(){adm.classList.remove("on");clearInterval(tmr);clearInterval(clk)}
  function askPw(){const m=document.createElement("div");m.className="mdl on";m.style.zIndex=150;m.innerHTML='<div class="mbox" style="text-align:center"><div style="font-size:40px">🛡</div><h3>Admin Mode</h3><input id="aid" placeholder="Admin ID (your name)" style="width:100%;text-align:center;margin:8px 0"><input id="apw" type="password" inputmode="numeric" placeholder="Password" style="width:100%;text-align:center;margin:8px 0"><div class="sub" id="apm" style="color:#dc2626"></div><button id="apg">🔓 Open</button><button id="apc" style="background:#64748b">Cancel</button></div>';document.body.appendChild(m);setTimeout(()=>$("apw").focus(),60);
