@@ -2498,6 +2498,7 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
      ${rows.map(r=>`<tr style="border-bottom:1px dashed #e2e8f0"><td style="padding:7px;white-space:nowrap"><b>${H(r.lab)}</b> <span style="color:#64748b">· ${H(fmtG(r.d))}</span></td><td style="padding:7px;text-align:center;${cv(r.i)}">${r.i}</td><td style="padding:7px;text-align:center;${cv(r.p)}">${r.p}</td></tr>`).join("")||'<tr><td colspan="3" style="padding:10px;color:#64748b">Data chhaina</td></tr>'}
      <tr style="font-weight:800;background:#f5f3ff"><td style="padding:8px">TOTAL</td><td style="padding:8px;text-align:center">${insN}</td><td style="padding:8px;text-align:center">${paidN}</td></tr>
    </table></div>`);
+  if(effView==="eff"&&window.CAMP_HTML){const cc=window.CAMP_HTML(key,D);if(cc)body.insertAdjacentHTML("afterbegin",cc)}
   body.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{effView=b.dataset.ev;show(key,D)});
   if(effView==="inc"){const el=body.querySelector("#effinc");if(el&&window.nsBpInline)window.nsBpInline(key,el);else if(el)el.innerHTML='<div style="padding:14px;color:#64748b">Incentive ready chhaina, page refresh garnuhos.</div>'}
   const ms=body.querySelector("#effmon");if(ms)ms.onchange=()=>{effMon=ms.value;show(key,D)};
@@ -2549,5 +2550,74 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
  const nav=document.getElementById("nav");
  const mkNav=()=>{if(!nav||document.getElementById("effnav"))return;const ob=[...nav.querySelectorAll("button")].find(x=>x.textContent.includes("Others"));const b=document.createElement("button");b.id="effnav";b.type="button";b.textContent="👤 Staff Eff";const ref=nav.querySelector("button");if(ref)b.className=ref.className;b.classList.remove("oth","on");if(ob)ob.before(b);else nav.appendChild(b);b.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();open()},true)};
  mkNav();setInterval(()=>{const b=document.getElementById("effnav");if(b)b.classList.remove("oth");else mkNav()},1000);
+})();</script><script>(function(){
+ // ===== Super Sales Week campaign (Poush 2-8). Change CAMP.start if the Gregorian date differs. =====
+ const CAMP={name:"Super Sales Week",start:"2026-12-17",days:7,
+   tiers:[{min:2,max:4,amt:1000,lab:"Team Lunch · Rs 1,000",ico:"🍽"},{min:5,max:Infinity,amt:2500,lab:"Super Performer Coupon · Rs 2,500",ico:"🎟"}]};
+ const pad=n=>String(n).padStart(2,"0");
+ const addD=(iso,k)=>{const t=iso.split("-").map(Number);return new Date(Date.UTC(t[0],t[1]-1,t[2]+k)).toISOString().slice(0,10)};
+ const todayIso=()=>{const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())};
+ const days=()=>Array.from({length:CAMP.days},(_,i)=>addD(CAMP.start,i));
+ const dayNo=()=>{const i=days().indexOf(todayIso());return i<0?0:i+1};
+ const active=()=>{const t=todayIso(),e=addD(CAMP.start,CAMP.days-1);return t>=CAMP.start&&t<=e};
+ const tierOf=n=>CAMP.tiers.find(t=>n>=t.min&&n<=t.max)||null;
+ const fmtG=iso=>{const t=iso.split("-").map(Number),MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return t[2]+" "+MN[t[1]-1]};
+ const H=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+ // ---- popup with the rules (once per day per device) ----
+ function rulesHTML(){return `<div style="font-size:13px;line-height:1.6">
+   <div><b>📅 पुस २ – ८</b> (७ दिन) · हरेक दिन जति सक्नुहुन्छ, उति कमाउनुहोस्!</div>
+   <div style="margin:10px 0;padding:10px 12px;border-radius:14px;background:#eff6ff"><b>🍽 दिनमा २ देखि ४ जडान</b> → Rs 1,000 Team Lunch</div>
+   <div style="margin:10px 0;padding:10px 12px;border-radius:14px;background:#fef9c3"><b>🎟 दिनमा ४ भन्दा बढी जडान</b> → Rs 2,500 Super Performer Coupon</div>
+   <ul style="padding-left:18px;margin:8px 0">
+     <li>जडान "Marketed By" username ले गनिन्छ</li>
+     <li>Complete र verified ticket मात्र गनिन्छ; duplicate, cancelled वा invalid गनिँदैन</li>
+     <li>एक कर्मचारीले एक दिनमा एक मात्र reward पाउँछ</li>
+     <li>जडान भएको ५ दिनभित्र भुक्तानी हुनुपर्छ</li>
+   </ul>
+   <div style="font-size:12px;color:#64748b">व्यवस्थापनको निर्णय अन्तिम हुनेछ।</div></div>`}
+ function showPopup(force){
+   if(!active()&&!force)return;
+   const seen=localStorage.getItem("nscamp_seen");if(!force&&seen===todayIso())return;
+   localStorage.setItem("nscamp_seen",todayIso());
+   const w=document.createElement("div");w.id="campw";w.style.cssText="position:fixed;inset:0;z-index:700;background:#0b1224aa;display:flex;align-items:center;justify-content:center;padding:18px";
+   w.innerHTML=`<div style="background:linear-gradient(180deg,#ffffff,#eff6ff);color:#0f172a;border-radius:26px;max-width:420px;width:100%;padding:22px;box-shadow:0 24px 60px #0008;font-family:Inter,system-ui,sans-serif;max-height:90vh;overflow:auto">
+     <div style="text-align:center"><div style="font-size:40px">🏆</div><div style="font-weight:900;font-size:22px;color:#1d4ed8">${CAMP.name}</div><div style="font-size:13px;color:#475569">सबै कर्मचारीको लागि · पुस २ – ८</div></div>
+     <div style="margin-top:14px">${rulesHTML()}</div>
+     <button id="campok" type="button" style="margin-top:14px;width:100%;border:0;border-radius:16px;padding:13px;font-weight:800;color:#fff;background:linear-gradient(120deg,#1e40af,#2563eb 55%,#0ea5e9);cursor:pointer">बुझें ✓</button></div>`;
+   document.body.appendChild(w);
+   w.querySelector("#campok").onclick=()=>w.remove();
+   w.onclick=e=>{if(e.target===w)w.remove()};
+ }
+
+ // ---- top banner while the campaign runs (tap = rules) ----
+ function banner(){
+   if(!active())return;
+   let b=document.getElementById("campbar");if(b)return;
+   const main=document.querySelector("main");if(!main)return;
+   b=document.createElement("div");b.id="campbar";
+   b.style.cssText="margin:8px 12px 0;padding:10px 14px;border-radius:16px;background:linear-gradient(120deg,#1e40af,#2563eb 55%,#0ea5e9);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 8px 22px #1d4ed82e";
+   b.innerHTML=`<span style="font-size:20px">🏆</span><span style="flex:1">Super Sales Week · दिन ${dayNo()}/${CAMP.days} · २–४ जडान = Rs 1,000 · ४+ = Rs 2,500</span><span style="opacity:.85">नियम ›</span>`;
+   b.onclick=()=>showPopup(true);
+   main.parentNode.insertBefore(b,main);
+ }
+
+ // ---- Staff Efficiency: campaign progress for the selected person (installs by day) ----
+ window.CAMP_HTML=function(key,D){
+   if(!active()&&!(D.DI||[]).some(r=>r[0]===key&&days().includes(r[1])))return "";
+   const per=days().map(iso=>({iso,n:(D.DI||[]).filter(r=>r[0]===key&&r[1]===iso).length}));
+   const today=per.find(x=>x.iso===todayIso())||{n:0};
+   const tTier=tierOf(today.n),total=per.reduce((a,x)=>{const t=tierOf(x.n);return a+(t?t.amt:0)},0);
+   const earned=per.filter(x=>tierOf(x.n)).length;
+   const nextNeed=today.n<2?2-today.n:(today.n<5?5-today.n:0);
+   return `<div style="background:linear-gradient(120deg,#1e40af,#2563eb 55%,#0ea5e9);color:#fff;border-radius:18px;padding:14px;margin:8px 0;box-shadow:0 10px 26px #1d4ed833;font-family:Inter,system-ui,sans-serif">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">🏆 ${CAMP.name} · Day ${dayNo()||"—"}/${CAMP.days}</b><span style="font-size:12px;opacity:.9">यो अभियानको कुल reward: <b>Rs ${total.toLocaleString("en-US")}</b></span></div>
+     <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px">${per.map((x,i)=>{const t=tierOf(x.n);return `<div title="${fmtG(x.iso)}" style="border-radius:12px;padding:6px 4px;text-align:center;background:${t?"#ffffff":"#ffffff26"};color:${t?"#1d4ed8":"#fff"}"><div style="font-size:10px;opacity:.8">D${i+1}</div><div style="font-weight:900;font-size:16px">${x.n}</div><div style="font-size:10px">${t?(t.ico+" "+(t.amt/1000)+"k"):"—"}</div></div>`}).join("")}</div>
+     <div style="margin-top:10px;font-size:13px;line-height:1.5">आज: <b>${today.n} जडान</b> → ${tTier?("<b>"+tTier.lab+"</b>"):"reward छैन (२ जडान चाहिन्छ)"}${nextNeed>0?`  · अर्को reward का लागि <b>${nextNeed}</b> जडान थप`:(today.n>=5?" · 🎉 Super Performer!":"")}</div>
+     <div style="font-size:11px;opacity:.85;margin-top:4px">जडान = Marketed By username · Verified/completed मात्र · ${earned}/${CAMP.days} दिन reward पाइयो</div></div>`;
+ };
+
+ window.addEventListener("load",()=>{setTimeout(()=>{banner();showPopup(false)},1200)});
+ setInterval(banner,60000);
 })();</script></body>
 </html>
