@@ -1879,7 +1879,7 @@ async function imp(files){if(!ADM())return toast("🛡 Only an admin can import"
  save();tick();V=null;X={};op();toast(msg.join(" · "));push()}
 function op(){o.classList.add("on");render();bpSugg();pull()}
 $("bpx").onclick=()=>o.classList.remove("on");$("bpadm").onclick=()=>{if(ADM()){try{sessionStorage.removeItem("nsadm");sessionStorage.removeItem("nsadmid")}catch(e){}toast("👤 Staff view");window.dispatchEvent(new Event("nsex"))}else document.getElementById("hadm").click()};$("bpim").onclick=pick;$("bpf").onchange=e=>imp([...e.target.files]);
-o.addEventListener("click",e=>{if(e.target.id==="bpunl"){bpAsk("Tools password",pw=>{if(pw==="Nepal@#123"){try{sessionStorage.setItem("nsbpu","1")}catch(x){}render();toast("🔓 Tools unlocked")}else toast("❌ Wrong password")});return}const sb=e.target.closest("[data-setb]");if(sb)return setMyBranch(sb.dataset.setb);if(e.target.id==="bpsv")return setMyBranch($("bpmyb").value);if(e.target.id==="bpre"||e.target.id==="bprf"){toast("🔄 Syncing...");return pull(true)}const fv=e.target.closest("[data-fav]"),po=e.target.closest("[data-bpo]");if(fv){const f=JSON.parse(localStorage.getItem("nsbpfav")||"[]"),k=fv.dataset.fav,i=f.indexOf(k);i<0?f.push(k):f.splice(i,1);localStorage.setItem("nsbpfav",JSON.stringify(f));render();return}if(po){bpOpen(po.dataset.bpo);return}if(e.target.id==="bpim2")return pick();if(e.target.id==="bpsync")return push();if(e.target.id==="bpclr"){if(confirm("Delete ALL imported data (all branches) from this device and the cloud?")){S.inst=[];S.paid=[];S.hs={};S.cl=[];V=null;X={};save();tick();render();push(false,true)}return}if(e.target.id==="bpcsv")return exportCsv();if(e.target.id==="bpbk"){V=null;return render()}const m=e.target.closest("[data-m]"),b=e.target.closest("[data-b]");if(m){X[m.dataset.m]=!X[m.dataset.m];render()}else if(b&&!e.target.closest("input")){V=b.dataset.b;render();$("bpb").scrollTop=0}});
+o.addEventListener("click",e=>{if(e.target.id==="bpunl"){bpAsk("Tools password",pw=>{if(pw==="Nepal@#123"){try{sessionStorage.setItem("nsbpu","1")}catch(x){}render();toast("🔓 Tools unlocked")}else toast("❌ Wrong password")});return}const sb=e.target.closest("[data-setb]");if(sb)return setMyBranch(sb.dataset.setb);if(e.target.id==="bpsv")return setMyBranch($("bpmyb").value);if(e.target.id==="bpre"||e.target.id==="bprf"){toast("🔄 Syncing...");return pull(true)}const fv=e.target.closest("[data-fav]"),po=e.target.closest("[data-bpo]");if(fv){const f=JSON.parse(localStorage.getItem("nsbpfav")||"[]"),k=fv.dataset.fav,i=f.indexOf(k);i<0?f.push(k):f.splice(i,1);localStorage.setItem("nsbpfav",JSON.stringify(f));render();return}if(po){bpOpen(po.dataset.bpo);return}if(e.target.id==="bpim2")return pick();if(e.target.id==="bpsync")return push();if(e.target.id==="bpclr"){if(confirm("Delete ALL imported data (all branches) from this device and the cloud?")){S.inst=[];S.paid=[];S.hs={};S.cl=[];V=null;X={};try{localStorage.removeItem("nsdash");localStorage.removeItem("nsinc");localStorage.setItem("nswipe","1")}catch(e){}save();tick();render();push(false,true)}return}if(e.target.id==="bpcsv")return exportCsv();if(e.target.id==="bpbk"){V=null;return render()}const m=e.target.closest("[data-m]"),b=e.target.closest("[data-b]");if(m){X[m.dataset.m]=!X[m.dataset.m];render()}else if(b&&!e.target.closest("input")){V=b.dataset.b;render();$("bpb").scrollTop=0}});
 o.addEventListener("change",e=>{const t=e.target;if(t.id==="bpsel"){V=t.value||null;return render()}if(t.id==="bpel"){EF=t.value;return render()}if(t.id==="bprl"){RF=t.value;return render()}if(t.id==="bpes"){ESF=t.value;return render()}if(t.id==="bpcm"){localStorage.setItem("nscalc",t.value);return render()}const k={bps:"st",bpa:"as",bpe:"en"}[t.id];if(k&&t.value){S[k]=t.value;S.ed=1}else if(t.id==="bptx")S.tax=t.checked?1:0;else return;save();tick();render();if(ADM())push(1)});
 const bpEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function bpPerson(key){const{MALL:M}=agg(),rows=M.filter(x=>x.m===key);if(!rows.length)return null;
@@ -2016,10 +2016,10 @@ async function push(cfgOnly,wipe){if(pu)return;pu=1;try{S.ts=Date.now();
  if(!cfgOnly){const zu={};S.inst.forEach(r=>{if(r.u&&r.b)zu[r.u]=r.b});const G={},gb=n=>{n=n||"UNKNOWN";const k=cl(n)||"X";return G[k]||(G[k]={n,k,i:[],p:[]})};
   S.inst.forEach(r=>gb(r.b).i.push(PI(r)));S.paid.forEach(r=>gb(zu[r.u]||r.b).p.push(PP(r)));
   const L=Object.values(G),H=S.hs||{},nh={},ents=[],jobs=[];let up=0;for(const g of L){const ent={n:g.n,k:g.k,i:0,p:0};for(const[t,arr,pre]of[["i",g.i,"bpi_"],["p",g.p,"bpp_"]]){const cs=chunks(arr);ent[t]=cs.length;for(let j=0;j<cs.length;j++){const id=pre+g.k+"_"+j,s=JSON.stringify(cs[j]),h=hs(s);nh[id]=h;if(H[id]!==h)jobs.push([id,s])}}ents.push(ent)}let dn=0;await cpool(jobs,8,async([id,s])=>{await cput(id,s);dn++;if(dn%10===0||dn===jobs.length)toast("☁️ Upload "+dn+"/"+jobs.length)});if(!wipe){let old=null;try{old=JSON.parse(await cget("bpcfg"))}catch(e){}if(old&&old.br)old.br.forEach(bb=>{if(!ents.some(e=>e.k===bb.k))ents.push(bb)})}S.cl=ents;S.hs=nh}
- await cput("bpcfg",JSON.stringify({st:S.st,as:S.as,en:S.en,tax:S.tax,ts:S.ts,br:S.cl}));S.cs="Synced "+stamp()+(S.cl?" · "+S.cl.length+" branch in cloud":"");save();
+ await cput("bpcfg",JSON.stringify({st:S.st,as:S.as,en:S.en,tax:S.tax,ts:S.ts,br:S.cl}));if(wipe){try{localStorage.removeItem("nswipe")}catch(e){}}S.cs="Synced "+stamp()+(S.cl?" · "+S.cl.length+" branch in cloud":"");save();
  toast("☁️ Branch-wise sync done ✓ ("+(S.cl?S.cl.length:0)+" branch)");if(o.classList.contains("on"))render()}catch(e){toast("❌ Cloud sync fail ("+(e.message||"network")+")")}pu=0}
 let pl=0;function writeInc(){try{SVn("nsinc",{t:Date.now(),SL:SL,MIN:MIN,MA:agg().MALL.map(q=>({m:String(q.m||"").toLowerCase(),b:q.b,role:q.role,ins:q.ins,ip:q.ip,s:q.s,rev:q.rev,pr:q.pr,ot:q.ot,pk:q.pk,oi:q.oi,bz:q.bz,bzn:q.bzn,inc:q.inc,gross:q.gross,ok:!!q.ok,min:MIN[q.role]||0,sa:q.slab||0,pl:Object.values(q.pl||{}).map(a=>[a.t,a.ti,a.n,a.rev,a.pk,a.oi,a.ot])}))})}catch(e){console.error("nsinc",e)}}
-async function pull(force){if(!navigator.onLine)return;if(pl){window.__pq=1;return}pl=1;try{const c=await cget("bpcfg");if(!c){if(ADM()&&!pu&&(S.inst.length||S.paid.length))push();return}
+async function pull(force){if(!navigator.onLine)return;if(pl){window.__pq=1;return}pl=1;try{if(localStorage.getItem("nswipe")==="1"){try{await push(false,true)}catch(e){}}const c=await cget("bpcfg");if(!c){if(ADM()&&!pu&&(S.inst.length||S.paid.length))push();return}
  const cf=JSON.parse(c);if(!S.sy2){S.sy2=1;force=true}if(!force&&cf.ts<=(S.ts||0)&&S.fa===ADM()&&(ADM()||S.fx===EX()))return;let ins=[],pad=[];
  if(cf.br){const gi=async(pre,b,n)=>{const ts=await Promise.all([...Array(n).keys()].map(j=>cget(pre+b.k+"_"+j)));if(ts.some(t=>t==null))throw 0;return ts.flatMap(t=>JSON.parse(t))};
   const rs=await Promise.all(cf.br.filter(b=>vis(b.n)).map(async b=>[await gi("bpi_",b,b.i),await gi("bpp_",b,b.p)]));rs.forEach(r=>{ins.push(...r[0].map(UI));pad.push(...r[1].map(UP))});S.cl=cf.br}
@@ -2403,7 +2403,7 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
  const NPL=[31,31,32,31,31,30,30,30,29,30,30,30];
  const bsOf=iso=>{if(!iso)return "";const t=iso.split("-").map(Number);if(t.length<3||isNaN(t[2]))return "";const n0=29+Math.round((Date.UTC(t[0],t[1]-1,t[2])-Date.UTC(2026,11,15))/864e5);let n=n0,mi=7;while(n>NPL[mi]&&mi<11){n-=NPL[mi];mi++}while(n<1&&mi>0){mi--;n+=NPL[mi]}return NPM[mi]+" "+n};
  const toISOs=v=>{const t=String(v==null?"":v).trim();if(/^\d{4}-\d{2}-\d{2}/.test(t))return t.slice(0,10);const m=t.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);if(m)return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");return ""};
- const loadD=()=>{let D=LSg("nsdash",null)||{};if(!((D.DI||[]).length||(D.DP||[]).length)){const B=LSg("nsbp",null);if(B&&((B.inst||[]).length||(B.paid||[]).length)){D=Object.assign({},D,{DI:(B.inst||[]).map(r=>[String(r.m||"").toLowerCase(),toISOs(r.d||r.ds),r.ps==="PAID"?1:0]),DP:(B.paid||[]).map(r=>[String(r.m||"").toLowerCase(),toISOs(r.d)])})}}return D};
+ const loadD=()=>{let D=LSg("nsdash",null)||{};const B=LSg("nsbp",null);if(B){D=Object.assign({},D,{DI:(B.inst||[]).map(r=>[String(r.m||"").toLowerCase(),toISOs(r.d||r.ds),r.ps==="PAID"?1:0]),DP:(B.paid||[]).map(r=>[String(r.m||"").toLowerCase(),toISOs(r.d)])})}if(B){if(toISOs(B.st))D.RS=toISOs(B.st);if(toISOs(B.en))D.RE=toISOs(B.en)}return D};
  let effLast="";
  let effMon="",effView="eff";
  const f0=n=>Math.round(+n||0).toLocaleString("en-US");
@@ -2454,28 +2454,26 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
   const addD=(iso,k)=>{const t=iso.split("-").map(Number);return new Date(Date.UTC(t[0],t[1]-1,t[2]+k)).toISOString().slice(0,10)};
   const fmtG=iso=>{const t=iso.split("-").map(Number),MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return t[2]+" "+MN[t[1]-1]+" "+t[0]};
   const bsParts=iso=>{const p=bsOf(iso).split(" ");return{name:p[0],day:+p[1]||1}};
-  const curName=bsParts(todayIso).name;
-  // every Nepali month that has data for this staff member (found automatically)
-  const dates=[...(D.DI||[]).filter(r=>r[0]===key).map(r=>r[1]),...(D.DP||[]).filter(r=>r[0]===key).map(r=>r[1])].filter(x=>x&&/^\d{4}-/.test(x));
-  const maxBy={};dates.forEach(iso=>{const n=bsParts(iso).name;if(!maxBy[n]||iso>maxBy[n])maxBy[n]=iso});
-  if(!maxBy[curName])maxBy[curName]=todayIso;
-  const months=Object.keys(maxBy).sort((a,b)=>maxBy[a].localeCompare(maxBy[b]));
-  if(!effMon||!maxBy[effMon])effMon=curName;
-  const mon=effMon,sample=maxBy[mon],len=NPL[NPM.indexOf(mon)]||30;
-  const startIso=addD(sample,-(bsParts(sample).day-1)),endIso=addD(startIso,len-1);
-  const isCur=mon===curName,endDay=isCur?Math.min(bsParts(todayIso).day,len):len,left=isCur?Math.max(0,len-endDay):0;
+  // fixed reporting range: Poush 1 (16 Dec 2026) to 15 Jan 2027
+  const RS=D.RS||"2026-12-16",RE=D.RE||"2027-01-15";
+  const mon="Range";
+  const startIso=RS,endIso=RE;
+  const rsT=RS.split("-").map(Number),reT=RE.split("-").map(Number);
+  const len=Math.round((Date.UTC(reT[0],reT[1]-1,reT[2])-Date.UTC(rsT[0],rsT[1]-1,rsT[2]))/864e5)+1;
+  const lastIso=todayIso<RE?todayIso:RE;
+  const endDay=lastIso<RS?0:Math.min(len,Math.round((Date.UTC(...lastIso.split("-").map((v,i)=>i===1?+v-1:+v))-Date.UTC(rsT[0],rsT[1]-1,rsT[2]))/864e5)+1);
+  const isCur=true,left=Math.max(0,len-endDay);
   const inP=x=>x[1]>=startIso&&x[1]<=endIso&&x[1]<=todayIso;
   const ins=(D.DI||[]).filter(r=>r[0]===key&&inP(r)),paid=(D.DP||[]).filter(r=>r[0]===key&&inP(r));
   const insN=ins.length,paidN=paid.length,rr=endDay?paidN/endDay:0,proj=Math.round(rr*len);
   const tgts=LSg("nstg",{}),tg=+(tgts[key]||0),rem=Math.max(0,tg-paidN),need=left>0&&tg?rem/left:0;
   const conv=insN?Math.round(paidN/insN*100):0;
-  const rows=[];for(let k=1;k<=endDay;k++){const g=addD(startIso,k-1);rows.push({d:g,lab:mon+" "+k,i:ins.filter(x=>x[1]===g).length,p:paid.filter(x=>x[1]===g).length})}
+  const rows=[];for(let k=1;k<=endDay;k++){const g=addD(startIso,k-1);rows.push({d:g,lab:"Day "+k,i:ins.filter(x=>x[1]===g).length,p:paid.filter(x=>x[1]===g).length})}
   const verdict=tg?(paidN>=tg?"✅ Target pugyo":(proj>=tg?"🟢 On track (pace le target pugcha)":"🔴 Behind — rate badhaunu parchha")):"Target set garnuhos";
   const cv=v=>v>=2?"background:#dcfce7;color:#166534;font-weight:800":v===1?"background:#f0fdf4;color:#15803d;font-weight:700":v===0?"background:#fee2e2;color:#991b1b;font-weight:800":"";
-  const monOpts=months.map(m=>'<option value="'+H(m)+'"'+(m===mon?' selected':'')+'>'+H(m)+' ('+H(fmtG(maxBy[m]))+' samma)</option>').join("");
   body.innerHTML=toggleHTML()+(effView==="inc"?'<div id="effinc" style="width:100%;display:block;margin-top:8px"></div>':`
-   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 2px"><b style="font-size:18px">${H(nmx(key))}</b><span style="font-size:12px;color:#64748b">${H(mon)} ${endDay}/${len} · ${H(fmtG(todayIso))} · ${left} din baki</span></div>
-   <div style="margin:10px 0"><select id="effmon" style="width:100%;padding:10px;border-radius:12px;border:1.5px solid #c4b5fd;font-size:15px;background:#fff">${monOpts}</select></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 2px"><b style="font-size:18px">${H(nmx(key))}</b><span style="font-size:12px;color:#64748b">${fmtG(RS)} → ${fmtG(RE)} · ${endDay}/${len} din · ${H(fmtG(todayIso))} · ${left} din baki</span></div>
+   
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0">
      <div style="background:#f5f3ff;border-radius:16px;padding:12px"><small style="color:#64748b">INSTALL</small><div style="font-size:20px;font-weight:800">${insN}</div></div>
      <div style="background:#f5f3ff;border-radius:16px;padding:12px"><small style="color:#64748b">PAID</small><div style="font-size:20px;font-weight:800">${paidN}</div></div>
@@ -2492,7 +2490,7 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
        <div><b>${verdict}</b></div>
        <div style="font-size:12px;color:#64748b">Install→Paid conversion: ${conv}%</div>
      </div></div>
-   <div style="font-weight:800;margin:6px 0">📅 Day-wise (${H(mon)} 1 → ${endDay})</div>
+   <div style="font-weight:800;margin:6px 0">📅 Day-wise (${fmtG(RS)} → ${endDay} din)</div>
    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
      <tr style="background:linear-gradient(120deg,#7c3aed,#ec4899);color:#fff"><th style="padding:8px;text-align:left">Day</th><th style="padding:8px">Install</th><th style="padding:8px">Paid</th></tr>
      ${rows.map(r=>`<tr style="border-bottom:1px dashed #e2e8f0"><td style="padding:7px;white-space:nowrap"><b>${H(r.lab)}</b> <span style="color:#64748b">· ${H(fmtG(r.d))}</span></td><td style="padding:7px;text-align:center;${cv(r.i)}">${r.i}</td><td style="padding:7px;text-align:center;${cv(r.p)}">${r.p}</td></tr>`).join("")||'<tr><td colspan="3" style="padding:10px;color:#64748b">Data chhaina</td></tr>'}
@@ -2501,7 +2499,7 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
   if(effView==="eff"&&window.CAMP_HTML){const cc=window.CAMP_HTML(key,D);if(cc)body.insertAdjacentHTML("afterbegin",cc)}
   body.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{effView=b.dataset.ev;show(key,D)});
   if(effView==="inc"){const el=body.querySelector("#effinc");if(el&&window.nsBpInline)window.nsBpInline(key,el);else if(el)el.innerHTML='<div style="padding:14px;color:#64748b">Incentive ready chhaina, page refresh garnuhos.</div>'}
-  const ms=body.querySelector("#effmon");if(ms)ms.onchange=()=>{effMon=ms.value;show(key,D)};
+
   const btn=body.querySelector("#effs");
   if(btn)btn.onclick=async()=>{const v=Math.max(0,Math.round(+body.querySelector("#efft").value||0));const t=LSg("nstg",{});t[key]=v;try{localStorage.setItem("nstg",JSON.stringify(t))}catch(e){}const ok=await cloudSave(key,v);toast(ok?"☁️ Target cloud ma save bhayo":"Target yo device ma save bhayo (cloud offline)");show(key,D)};
   // target saved from another device: pull it in
@@ -2552,7 +2550,7 @@ if(on){document.documentElement.lang="ne";walk(document.body)}
  mkNav();setInterval(()=>{const b=document.getElementById("effnav");if(b)b.classList.remove("oth");else mkNav()},1000);
 })();</script><script>(function(){
  // ===== Super Sales Week campaign (Poush 2-8). Change CAMP.start if the Gregorian date differs. =====
- const CAMP={name:"Super Sales Week",start:"2026-12-17",days:7,
+ const CAMP={name:"Super Sales Week",start:"2026-12-16",days:7,
    tiers:[{min:2,max:4,amt:1000,lab:"Team Lunch · Rs 1,000",ico:"🍽"},{min:5,max:Infinity,amt:2500,lab:"Super Performer Coupon · Rs 2,500",ico:"🎟"}]};
  const pad=n=>String(n).padStart(2,"0");
  const addD=(iso,k)=>{const t=iso.split("-").map(Number);return new Date(Date.UTC(t[0],t[1]-1,t[2]+k)).toISOString().slice(0,10)};
